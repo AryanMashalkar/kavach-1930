@@ -1,5 +1,5 @@
 import { GoogleGenAI, Type, type Schema } from "@google/genai";
-import { GEMINI_API_KEY, LIVE_STEP_TIMEOUT_MS, modelChain } from "../config";
+import { GEMINI_API_KEY, LIVE_STEP_TIMEOUT_MS, LIVE_TOTAL_BUDGET_MS, modelChain } from "../config";
 import { factBase, playbook } from "../data";
 import type { ActionOut, IntakeOut, PatternOut, PipelineInput, ScoreOut, VerifyOut } from "../types";
 import type { Provider, ScoreContext } from "./types";
@@ -88,7 +88,7 @@ const SCHEMAS = {
 
 const BASE_RULES = `You are part of Kavach-1930, a scam-detection pipeline protecting Indian families from "digital arrest" and UPI scams. Input may be Hindi, English or Hinglish. Return only JSON matching the schema. Never invent facts. All "quote" fields MUST be copied character for character from the transcript.`;
 
-function withTimeout<T>(p: Promise<T>, label: string): Promise<T> {
+function withTimeout<T>(p: Promise<T>, label: string, ms: number): Promise<T> {
   let timer: NodeJS.Timeout;
   const timeout = new Promise<never>((_, reject) => {
     timer = setTimeout(() => reject(new Error(`${label} timed out`)), LIVE_STEP_TIMEOUT_MS);
@@ -98,9 +98,10 @@ function withTimeout<T>(p: Promise<T>, label: string): Promise<T> {
 
 export function createGeminiProvider(): Provider {
   const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY() });
+  const deadline = Date.now() + LIVE_TOTAL_BUDGET_MS;
 
   const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-  const isTransient = (e: unknown) => /(429|500|502|503|504)|overload|high demand|unavailable|rate|quota|timed out|resource_exhausted/i.test(String((e as Error)?.message ?? e));
+  const isTransient = (e: unknown) => /(429|500|502|503|504)|overload|high demand|unavailable|rate|quota|resource_exhausted/i.test(String((e as Error)?.message ?? e));
   // The model that last worked is tried first so later steps skip a model that is overloaded.
   let preferred = 0;
 
@@ -118,6 +119,7 @@ ${system}`,
         },
       }),
       label,
+      Math.min(LIVE_STEP_TIMEOUT_MS, Math.max(1000, deadline - Date.now())),
     );
     if (!res.text) throw new Error(`${label}: empty response`);
     return res.text;
@@ -129,6 +131,7 @@ ${system}`,
     for (let i = preferred; i < chain.length; i++) {
       // One short retry on transient errors (429/503) before moving to the next model.
       for (let attempt = 0; attempt < 2; attempt++) {
+        if (Date.now() >= deadline) throw new Error(`${label}: live time budget exhausted`);
         try {
           const text = await callModel(chain[i], label, system, parts, schema);
           const parsed = JSON.parse(text) as T;

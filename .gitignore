@@ -5,3 +5,5 @@ node_modules/
 .vercel/
 Build 2036.txt
 *.txt.key
+next-env.d.ts
+tsconfig.tsbuildinfo

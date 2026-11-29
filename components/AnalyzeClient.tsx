@@ -25,11 +25,16 @@ export function AnalyzeClient({ samples, playbookVersion, playbookUpdated }: Pro
   const { phase, steps, result, error, notice, runId, run, reset } = useAnalyze();
   const [activeSample, setActiveSample] = useState<string | null>(null);
   const traceRef = useRef<HTMLDivElement>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
   const busy = phase === "running";
 
   useEffect(() => {
     if (runId > 0) traceRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [runId]);
+
+  useEffect(() => {
+    if (phase === "done") resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [phase]);
 
   const runSample = useCallback(
     (id: string) => {
@@ -115,7 +120,11 @@ export function AnalyzeClient({ samples, playbookVersion, playbookUpdated }: Pro
           </section>
         )}
 
-        {phase === "done" && result && <Results key={runId} r={result} />}
+        {phase === "done" && result && (
+          <div ref={resultsRef} className="scroll-mt-20">
+            <Results key={runId} r={result} />
+          </div>
+        )}
       </div>
     </div>
   );
