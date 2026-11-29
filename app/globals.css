@@ -173,3 +173,61 @@ mark.quote[data-active="true"] { box-shadow: 0 0 0 3px var(--accent); }
   .spin, .rise, .pulse-ring { animation: none; }
   * { transition: none !important; }
 }
+
+/* ---------- Sprint 2 additions ---------- */
+.chip { transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease; }
+.chip:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 22%, var(--surface));
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgb(255 153 51 / 0.28);
+}
+.chip:disabled:hover { transform: none; box-shadow: none; background: var(--surface); border-color: var(--border); }
+
+/* Inline links get a 44px tall tap area without changing the surrounding text flow. */
+.tap { display: inline-flex; align-items: center; min-height: 44px; }
+
+.btn-danger { background: #fff; color: #8f1111; }
+.btn-danger:hover { background: #ffe9e6; }
+.btn-lg { min-height: 60px; font-size: 1.15rem; }
+
+/* Live risk gauge */
+.gauge-arc { transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.4s ease; }
+.gauge-needle { transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 100px 100px; }
+@keyframes glow-red { 0%, 100% { filter: drop-shadow(0 0 4px rgb(255 80 70 / 0.5)); } 50% { filter: drop-shadow(0 0 18px rgb(255 80 70 / 0.95)); } }
+.glow-red { animation: glow-red 0.9s ease-in-out infinite; }
+@keyframes flag-in { 0% { opacity: 0; transform: translateX(-24px) scale(0.96); } 60% { opacity: 1; transform: translateX(4px) scale(1.01); } 100% { opacity: 1; transform: none; } }
+.flag-in { animation: flag-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes line-in { from { opacity: 0; background: var(--mark); } to { opacity: 1; background: transparent; } }
+.line-in { animation: line-in 1.2s ease both; }
+@keyframes live-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.7); } }
+.live-dot { animation: live-dot 1.1s ease-in-out infinite; }
+
+/* Full-screen alarm */
+@keyframes alarm-flash { 0%, 100% { background-color: #a40e0e; } 50% { background-color: #e01616; } }
+.alarm-overlay { animation: alarm-flash 0.9s ease-in-out infinite; }
+@keyframes alarm-pop { 0% { opacity: 0; transform: scale(0.6); } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+.alarm-pop { animation: alarm-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes alarm-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
+.alarm-shake { animation: alarm-shake 0.5s ease 0.5s 2; }
+@keyframes edge-pulse { 0%, 100% { box-shadow: inset 0 0 0 0 rgb(255 60 50 / 0); } 50% { box-shadow: inset 0 0 90px 10px rgb(255 60 50 / 0.45); } }
+.edge-pulse { animation: edge-pulse 1.1s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-red, .flag-in, .line-in, .live-dot, .alarm-pop, .alarm-shake, .edge-pulse { animation: none; }
+  .alarm-overlay { animation: none; background-color: #b00f0f; }
+  .gauge-arc, .gauge-needle { transition: none; }
+}
+
+/* Print: only the complaint, black on white, no chrome */
+.print-only { display: none; }
+@media print {
+  header, footer, .no-print, button, nav, .chip { display: none !important; }
+  .print-only { display: block !important; }
+  html, body { background: #fff !important; color: #000 !important; }
+  * { color: #000 !important; box-shadow: none !important; text-shadow: none !important; animation: none !important; }
+  .card { border: none !important; background: #fff !important; padding: 0 !important; }
+  .print-notice { border: 1px solid #000 !important; background: #fff !important; padding: 8px !important; font-weight: 700; }
+  .print-field { border: 1px solid #000 !important; background: #fff !important; break-inside: avoid; padding: 8px; margin-bottom: 8px; }
+  a { text-decoration: none !important; }
+}

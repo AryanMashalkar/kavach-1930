@@ -1,3 +1,6 @@
+"use client";
+
+import { useLang } from "@/lib/i18n";
 import type { Evidence } from "@/lib/types";
 
 interface Props {
@@ -27,10 +30,11 @@ function segment(transcript: string, evidence: Evidence[]) {
 
 export function TranscriptView({ transcript, evidence, activeIndex }: Props) {
   const parts = segment(transcript, evidence);
+  const { t } = useLang();
   return (
     <section aria-label="Transcript" className="card p-4 sm:p-5">
-      <h2 className="text-lg font-extrabold">Transcript</h2>
-      <p className="mt-1 text-sm text-muted">Highlighted sentences are the evidence. Victim identifiers are masked.</p>
+      <h2 className="text-lg font-extrabold">{t("transcript")}</h2>
+      <p className="mt-1 text-sm text-muted">{t("transcript_hint")}</p>
       <div data-testid="transcript" className="mt-3 whitespace-pre-wrap break-words rounded-xl bg-bg p-3 text-[0.95rem] leading-7">
         {parts.map((p, i) =>
           p.mark ? (

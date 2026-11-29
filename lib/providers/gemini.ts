@@ -3,7 +3,7 @@ import { LIVE_STEP_TIMEOUT_MS, LIVE_TOTAL_BUDGET_MS, modelChain } from "../confi
 import { factBase, playbook } from "../data";
 import { completedMembers } from "../stream-json";
 import type { FullOut, IntakeOut, PipelineInput, SectionId } from "../types";
-import { createClient, requestConfig, runChain } from "./gemini-core";
+import { attemptTimeout, createClient, requestConfig, runChain } from "./gemini-core";
 import type { Provider, SectionHandler } from "./types";
 
 const str = { type: Type.STRING } as const;
@@ -96,12 +96,9 @@ const INTAKE_SYSTEM = "You are the Intake agent. Return the transcript and its l
 export function createGeminiProvider(): Provider {
   const ai = createClient();
   const deadline = Date.now() + LIVE_TOTAL_BUDGET_MS;
-  // The model that last worked is tried first so a later call skips a model that is overloaded.
-  let preferred = 0;
 
-  async function runStream(model: string, transcript: string, onSection: SectionHandler, reported: Set<SectionId>): Promise<FullOut> {
+  async function runStream(model: string, ms: number, transcript: string, onSection: SectionHandler, reported: Set<SectionId>): Promise<FullOut> {
     const controller = new AbortController();
-    const ms = Math.min(LIVE_STEP_TIMEOUT_MS, Math.max(1000, deadline - Date.now()));
     const timer = setTimeout(() => controller.abort(new Error("Analysis timed out")), ms);
     try {
       const stream = await ai.models.generateContentStream({
@@ -142,13 +139,14 @@ export function createGeminiProvider(): Provider {
           ? "Transcribe this call recording verbatim in its original language (Hindi in Devanagari, Hinglish as spoken). One line per speaker turn in the form '[mm:ss] Speaker: text', using labels Caller and Victim."
           : "Extract all text visible in this screenshot of a chat, SMS or notice, verbatim, one message per line as 'Sender: text'. Keep the original language.";
       const chain = modelChain();
-      const { value, index } = await runChain(
+      const { value } = await runChain(
         chain,
         deadline,
         "Intake",
-        async (model) => {
+        async (a) => {
+          const model = a.model;
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), Math.min(LIVE_STEP_TIMEOUT_MS, Math.max(1000, deadline - Date.now())));
+          const timer = setTimeout(() => controller.abort(), attemptTimeout(a, LIVE_STEP_TIMEOUT_MS));
           try {
             const res = await ai.models.generateContent({
               model,
@@ -164,16 +162,13 @@ export function createGeminiProvider(): Provider {
             clearTimeout(timer);
           }
         },
-        preferred,
       );
-      preferred = index;
       return value;
     },
 
     async analyze(transcript, onSection) {
       const reported = new Set<SectionId>();
-      const { value, index } = await runChain(modelChain(), deadline, "Analysis", (model) => runStream(model, transcript, onSection, reported), preferred);
-      preferred = index;
+      const { value } = await runChain(modelChain(), deadline, "Analysis", (a) => runStream(a.model, attemptTimeout(a, LIVE_STEP_TIMEOUT_MS), transcript, onSection, reported));
       return value;
     },
   };

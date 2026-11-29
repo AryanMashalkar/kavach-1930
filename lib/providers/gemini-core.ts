@@ -32,20 +32,48 @@ export function requestConfig(o: CallOptions, signal: AbortSignal) {
   };
 }
 
+/** Models that recently failed transiently are tried last for a while, so later requests skip an overloaded model fast. */
+const unhealthyUntil = new Map<string, number>();
+const UNHEALTHY_MS = 120_000;
+export const markHealthy = (model: string) => unhealthyUntil.delete(model);
+export const markUnhealthy = (model: string) => unhealthyUntil.set(model, Date.now() + UNHEALTHY_MS);
+export function orderByHealth(chain: string[]): string[] {
+  const now = Date.now();
+  const healthy = chain.filter((m) => (unhealthyUntil.get(m) ?? 0) <= now);
+  return [...healthy, ...chain.filter((m) => !healthy.includes(m))];
+}
+
+export interface Attempt {
+  model: string;
+  /** True for the last model in the chain: it may use all of the remaining budget. */
+  isLast: boolean;
+  remainingMs: number;
+}
+
+/** Per-attempt timeout: capped for early models so a hung one cannot eat the whole budget. */
+export const attemptTimeout = (a: Attempt, cap: number) => Math.max(1000, a.isLast ? a.remainingMs : Math.min(cap, a.remainingMs));
+
 /**
- * Tries each model in the chain (one short retry on transient errors) until `attempt` resolves.
- * Non-transient errors move to the next model immediately; the deadline bounds the whole chain.
+ * Tries each model in turn until `attempt` resolves. A 429/503 gets one short retry on the same model;
+ * a timeout or any other error moves straight to the next model. The deadline bounds the whole chain.
  */
-export async function runChain<T>(chain: string[], deadline: number, label: string, attempt: (model: string, index: number) => Promise<T>, start = 0): Promise<{ value: T; index: number }> {
+export async function runChain<T>(chain: string[], deadline: number, label: string, attempt: (a: Attempt) => Promise<T>): Promise<{ value: T; model: string }> {
+  const ordered = orderByHealth(chain);
   let lastError: unknown;
-  for (let i = start; i < chain.length; i++) {
+  for (let i = 0; i < ordered.length; i++) {
     for (let tryNo = 0; tryNo < 2; tryNo++) {
-      if (Date.now() >= deadline) throw new Error(`${label}: live time budget exhausted`);
+      const remainingMs = deadline - Date.now();
+      if (remainingMs < 1000) throw new Error(`${label}: live time budget exhausted`);
       try {
-        return { value: await attempt(chain[i], i), index: i };
+        const value = await attempt({ model: ordered[i], isLast: i === ordered.length - 1, remainingMs });
+        markHealthy(ordered[i]);
+        return { value, model: ordered[i] };
       } catch (e) {
         lastError = e;
-        if (!isTransient(e) || tryNo === 1) break;
+        const msg = String((e as Error)?.message ?? e);
+        const timedOut = /timed out|abort/i.test(msg);
+        if (isTransient(e) || timedOut) markUnhealthy(ordered[i]);
+        if (timedOut || !isTransient(e) || tryNo === 1) break;
         await sleep(800);
       }
     }

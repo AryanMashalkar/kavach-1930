@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { LangProvider } from "@/lib/i18n";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,7 +16,7 @@ export const viewport: Viewport = {
   themeColor: "#0b1b3f",
 };
 
-const themeScript = `try{var t=localStorage.getItem('kavach-theme');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}`;
+const themeScript = `try{var t=localStorage.getItem('kavach-theme');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}try{if(localStorage.getItem('kavach-lang')==='hi')document.documentElement.lang='hi'}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -23,14 +25,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-dvh antialiased">
-        <Header />
-        <main>{children}</main>
-        <footer className="mx-auto max-w-5xl px-4 py-10 text-sm text-muted">
-          <p>
-            Kavach-1930 is a prototype built for BUILD 2036. Samples are fictional. If you have lost money, call{" "}
-            <a className="font-bold text-accent-text underline" href="tel:1930">1930</a> immediately.
-          </p>
-        </footer>
+        <LangProvider>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </LangProvider>
       </body>
     </html>
   );

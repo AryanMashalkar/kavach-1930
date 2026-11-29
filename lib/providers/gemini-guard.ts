@@ -1,7 +1,7 @@
 import { Type, type Schema } from "@google/genai";
 import { GUARD_STEP_TIMEOUT_MS, GUARD_TOTAL_BUDGET_MS, guardModelChain } from "../config";
 import { playbook } from "../data";
-import { createClient, requestConfig, runChain } from "./gemini-core";
+import { attemptTimeout, createClient, requestConfig, runChain } from "./gemini-core";
 
 const str = { type: Type.STRING } as const;
 
@@ -50,9 +50,10 @@ export async function analyzeChunkLive(prior: string, audio?: { mimeType: string
   if (audio) parts.push({ inlineData: { mimeType: audio.mimeType, data: audio.data.toString("base64") } });
   parts.push({ text: `PRIOR TRANSCRIPT:\n${prior || "(call just started)"}` });
 
-  const { value } = await runChain(guardModelChain(), deadline, "Guard", async (model) => {
+  const { value } = await runChain(guardModelChain(), deadline, "Guard", async (a) => {
+    const model = a.model;
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), Math.min(GUARD_STEP_TIMEOUT_MS, Math.max(1000, deadline - Date.now())));
+    const timer = setTimeout(() => controller.abort(), attemptTimeout(a, GUARD_STEP_TIMEOUT_MS));
     try {
       const res = await ai.models.generateContent({
         model,

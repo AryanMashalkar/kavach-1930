@@ -2,14 +2,15 @@
 
 import { useCallback, useRef, useState } from "react";
 import { useRecorder } from "@/hooks/useRecorder";
+import { useLang, type Key } from "@/lib/i18n";
 import { AUDIO_EXTS, IMAGE_EXTS, MAX_UPLOAD_BYTES } from "@/lib/types";
 import { MicIcon, PasteIcon, StopIcon, UploadIcon } from "./icons";
 
 type Tab = "upload" | "record" | "paste";
-const TABS: { id: Tab; label: string; Icon: typeof MicIcon }[] = [
-  { id: "upload", label: "Upload", Icon: UploadIcon },
-  { id: "record", label: "Record", Icon: MicIcon },
-  { id: "paste", label: "Paste", Icon: PasteIcon },
+const TABS: { id: Tab; label: Key; Icon: typeof MicIcon }[] = [
+  { id: "upload", label: "tab_upload", Icon: UploadIcon },
+  { id: "record", label: "tab_record", Icon: MicIcon },
+  { id: "paste", label: "tab_paste", Icon: PasteIcon },
 ];
 const ACCEPT = [...AUDIO_EXTS, ...IMAGE_EXTS].map((e) => `.${e}`).join(",");
 const mb = (b: number) => (b / (1024 * 1024)).toFixed(1);
@@ -33,6 +34,7 @@ interface Props {
 }
 
 export function InputPanel({ busy, onFile, onText }: Props) {
+  const { t } = useLang();
   const [tab, setTab] = useState<Tab>("upload");
   const [text, setText] = useState("");
   const [fileError, setFileError] = useState<string | null>(null);
@@ -75,7 +77,7 @@ export function InputPanel({ busy, onFile, onText }: Props) {
 
   return (
     <div className="card p-4 sm:p-5">
-      <div role="tablist" aria-label="Input mode" className="grid grid-cols-3 gap-1 rounded-2xl bg-surface-2 p-1">
+      <div role="tablist" aria-label={t("input_mode")} className="grid grid-cols-3 gap-1 rounded-2xl bg-surface-2 p-1">
         {TABS.map(({ id, label, Icon }) => (
           <button
             key={id}
@@ -87,7 +89,7 @@ export function InputPanel({ busy, onFile, onText }: Props) {
             onClick={() => setTab(id)}
             className={`flex min-h-12 items-center justify-center gap-2 rounded-xl text-sm font-bold ${tab === id ? "bg-surface text-ink shadow" : "text-muted hover:text-ink"}`}
           >
-            <Icon width={18} height={18} /> {label}
+            <Icon width={18} height={18} /> {t(label)}
           </button>
         ))}
       </div>
@@ -109,8 +111,8 @@ export function InputPanel({ busy, onFile, onText }: Props) {
               className={`flex min-h-40 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed p-6 text-center ${dragging ? "border-accent bg-surface-2" : "border-line"}`}
             >
               <UploadIcon width={28} height={28} className="text-accent-text" />
-              <span className="font-bold">Drop a call recording or screenshot here, or tap to choose</span>
-              <span className="text-sm text-muted">mp3, m4a, wav, ogg, webm or png, jpg, webp. Up to 15 MB.</span>
+              <span className="font-bold">{t("drop_text")}</span>
+              <span className="text-sm text-muted">{t("drop_sub")}</span>
               <input
                 ref={inputRef}
                 type="file"
@@ -135,17 +137,17 @@ export function InputPanel({ busy, onFile, onText }: Props) {
             {recorder.state === "recording" ? (
               <>
                 <p className="num flex items-center gap-2 text-3xl font-extrabold" aria-live="polite">
-                  <span className="pulse-ring inline-block h-3.5 w-3.5 rounded-full bg-scam" /> Recording {mm}:{ss}
+                  <span className="pulse-ring inline-block h-3.5 w-3.5 rounded-full bg-scam" /> {t("rec_now")} {mm}:{ss}
                 </p>
                 <button type="button" onClick={recorder.stop} className="btn btn-primary w-full sm:w-auto">
-                  <StopIcon width={18} height={18} /> Stop and analyze
+                  <StopIcon width={18} height={18} /> {t("rec_stop")}
                 </button>
               </>
             ) : (
               <>
-                <p className="text-sm text-muted">Put the call on speaker, then record up to a few minutes. Audio is analysed and never stored.</p>
+                <p className="text-sm text-muted">{t("rec_hint")}</p>
                 <button type="button" onClick={recorder.start} disabled={busy || recorder.state === "requesting"} className="btn btn-primary w-full sm:w-auto">
-                  <MicIcon width={18} height={18} /> {recorder.state === "requesting" ? "Waiting for permission..." : "Start recording"}
+                  <MicIcon width={18} height={18} /> {recorder.state === "requesting" ? t("rec_wait") : t("rec_start")}
                 </button>
               </>
             )}
@@ -167,7 +169,7 @@ export function InputPanel({ busy, onFile, onText }: Props) {
               value={text}
               onChange={(e) => setText(e.target.value)}
               rows={6}
-              placeholder="Paste the WhatsApp chat, SMS or call transcript here (Hindi, English or Hinglish)"
+              placeholder={t("paste_ph")}
               className="w-full resize-y rounded-2xl border border-line bg-bg p-3 text-base text-ink placeholder:text-muted"
             />
             {pasteError && (
@@ -176,7 +178,7 @@ export function InputPanel({ busy, onFile, onText }: Props) {
               </p>
             )}
             <button type="button" onClick={submitText} disabled={busy} className="btn btn-primary mt-3 w-full">
-              Analyze text
+              {t("paste_btn")}
             </button>
           </div>
         )}

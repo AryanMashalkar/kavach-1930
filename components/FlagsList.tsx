@@ -1,5 +1,8 @@
+"use client";
+
 import type { AnalysisResult } from "@/lib/types";
 import { getFactById } from "@/lib/facts-client";
+import { useLang } from "@/lib/i18n";
 import { LinkIcon } from "./icons";
 
 interface Props {
@@ -10,12 +13,13 @@ interface Props {
 
 export function FlagsList({ r, activeIndex, onSelect }: Props) {
   const safe = r.verdict === "LIKELY SAFE";
+  const { t } = useLang();
   return (
     <section aria-label={safe ? "Reassuring signals" : "Red flags"} className="card p-4 sm:p-5">
-      <h2 className="text-lg font-extrabold">{safe ? "Why it looks safe" : "Red flags"}</h2>
-      <p className="mt-1 text-sm text-muted">Tap an item to jump to the exact words in the transcript.</p>
+      <h2 className="text-lg font-extrabold">{safe ? t("why_safe") : t("red_flags")}</h2>
+      <p className="mt-1 text-sm text-muted">{t("tap_hint")}</p>
       {r.evidence.length === 0 ? (
-        <p className="mt-3 text-sm text-muted">No verified evidence quotes were found for this input.</p>
+        <p className="mt-3 text-sm text-muted">{t("no_evidence")}</p>
       ) : (
         <ul className="mt-3 space-y-2">
           {r.evidence.map((e, i) => {
@@ -39,10 +43,10 @@ export function FlagsList({ r, activeIndex, onSelect }: Props) {
                     <p lang="hi" className="text-muted">{e.why_hi}</p>
                     {fact && (
                       <div className="rounded-lg bg-bg p-2.5">
-                        <p className="text-xs font-extrabold uppercase tracking-wider text-accent-text">{e.kind === "safe" ? "Consistent with" : "The fact"}</p>
+                        <p className="text-xs font-extrabold uppercase tracking-wider text-accent-text">{e.kind === "safe" ? t("consistent_with") : t("the_fact")}</p>
                         <p className="mt-1">{fact.fact_en}</p>
                         <p lang="hi" className="mt-1 text-muted">{fact.fact_hi}</p>
-                        <a href={fact.source_url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center gap-1.5 font-bold text-accent-text underline">
+                        <a href={fact.source_url} target="_blank" rel="noopener noreferrer" className="tap mt-2 gap-1.5 font-bold text-accent-text underline">
                           <LinkIcon width={16} height={16} /> {fact.source_name}
                         </a>
                       </div>

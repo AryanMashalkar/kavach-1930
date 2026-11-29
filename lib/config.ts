@@ -4,7 +4,7 @@ export const GEMINI_MODEL = () => (process.env.GEMINI_MODEL ?? "").trim() || "ge
 export const GUARD_MODEL = () => (process.env.GUARD_MODEL ?? "").trim() || "gemini-3.1-flash-lite";
 
 /** One structured call carries the whole analysis, so it gets a longer per-attempt timeout. */
-export const LIVE_STEP_TIMEOUT_MS = 25_000;
+export const LIVE_STEP_TIMEOUT_MS = 14_000;
 /** Whole live pipeline budget; after this the sample falls back to cached demo data (route maxDuration is 60s). */
 export const LIVE_TOTAL_BUDGET_MS = 50_000;
 /** Live Guard chunk calls are short and must feel instant: tight per-attempt timeout and overall budget. */

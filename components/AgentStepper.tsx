@@ -1,11 +1,15 @@
+"use client";
+
+import { useLang } from "@/lib/i18n";
 import { AGENTS } from "@/lib/types";
 import type { Steps } from "@/hooks/useAnalyze";
 import { CheckIcon } from "./icons";
 
 export function AgentStepper({ steps }: { steps: Steps }) {
+  const { t } = useLang();
   return (
     <section aria-label="Agent trace" className="card p-4 sm:p-5">
-      <h2 className="text-sm font-extrabold uppercase tracking-wider text-muted">Agent trace</h2>
+      <h2 className="text-sm font-extrabold uppercase tracking-wider text-muted">{t("trace")}</h2>
       <ol className="mt-3 space-y-1">
         {AGENTS.map((a, i) => {
           const s = steps[a.id];
@@ -34,7 +38,7 @@ export function AgentStepper({ steps }: { steps: Steps }) {
                 <div className="flex items-baseline justify-between gap-2">
                   <p className={`font-bold ${s.status === "pending" ? "text-muted" : ""}`}>{a.name}</p>
                   {s.status === "done" && s.ms !== undefined && <span className="num text-xs text-muted">{(s.ms / 1000).toFixed(1)}s</span>}
-                  {s.status === "active" && <span className="text-xs font-semibold text-accent-text">Working...</span>}
+                  {s.status === "active" && <span className="text-xs font-semibold text-accent-text">{t("working")}</span>}
                 </div>
                 <p className="text-sm text-muted">{s.status === "done" ? s.summary : a.blurb}</p>
               </div>
