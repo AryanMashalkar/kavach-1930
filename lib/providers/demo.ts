@@ -8,6 +8,7 @@ export function createDemoProvider(sample: Sample, stepDelayMs = 700): Provider 
   const pause = (jitter = 0) => sleep(stepDelayMs + jitter);
   return {
     mode: "demo",
+    pace: async () => { await sleep(Math.round(stepDelayMs * 0.7)); },
     async intake() {
       await pause(100);
       return sample.intake;

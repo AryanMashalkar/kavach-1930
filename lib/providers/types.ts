@@ -8,6 +8,8 @@ export interface ScoreContext {
 /** One implementation per backend (cached demo data, live Gemini). The pipeline is identical for both. */
 export interface Provider {
   mode: "demo" | "live";
+  /** Optional pause used by the demo provider so the local PII Guard step is visible. */
+  pace?(): Promise<void>;
   intake(input: PipelineInput): Promise<IntakeOut>;
   pattern(transcript: string): Promise<PatternOut>;
   verify(transcript: string, patternIds: string[]): Promise<VerifyOut>;

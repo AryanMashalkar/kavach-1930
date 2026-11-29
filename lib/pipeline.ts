@@ -68,7 +68,10 @@ export async function runPipeline(
   const act = await step("action", emit, () => provider.act(raw, { patternIds, claims, verdict, score }), (o) => `${o.actions.length} actions ordered by urgency${o.complaint ? ", complaint drafted (EN + HI)" : ""}`);
 
   // 6. PII Guard (suspects come from the raw transcript; victim identifiers are masked everywhere)
-  const guarded = await step("pii", emit, async () => buildGuarded(raw, act, scored.summary_en, scored.summary_hi, evidence, claims), (g) => (g.piiCount ? `Masked ${g.piiCount} victim identifier${g.piiCount > 1 ? "s" : ""}; kept suspect numbers, UPI IDs and links` : "No victim identifiers found; suspect identifiers kept"));
+  const guarded = await step("pii", emit, async () => {
+    await provider.pace?.();
+    return buildGuarded(raw, act, scored.summary_en, scored.summary_hi, evidence, claims);
+  }, (g) => (g.piiCount ? `Masked ${g.piiCount} victim identifier${g.piiCount > 1 ? "s" : ""}; kept suspect numbers, UPI IDs and links` : "No victim identifiers found; suspect identifiers kept"));
 
   const facts = [...new Map([...guarded.evidence.map((e) => e.fact_id), ...claims.map((c) => c.fact_id)].filter(Boolean).map((id) => [id as string, getFact(id)!])).values()];
 
