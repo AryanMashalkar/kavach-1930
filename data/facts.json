@@ -1,0 +1,86 @@
+{
+  "version": "2026.11.1",
+  "updated": "2026-11-28",
+  "facts": [
+    {
+      "id": "no_digital_arrest",
+      "claim_en": "Digital arrest is a legal procedure",
+      "claim_hi": "डिजिटल अरेस्ट एक कानूनी प्रक्रिया है",
+      "fact_en": "No Indian law has a concept called 'digital arrest'. Genuine agencies do not arrest anyone over a phone or video call.",
+      "fact_hi": "भारत के किसी कानून में 'डिजिटल अरेस्ट' नाम की कोई व्यवस्था नहीं है। असली एजेंसियाँ फोन या वीडियो कॉल पर किसी को गिरफ्तार नहीं करतीं।",
+      "keywords": ["digital arrest", "डिजिटल अरेस्ट", "under arrest", "video call"],
+      "source_name": "I4C, Ministry of Home Affairs: Cyber Dost advisory",
+      "source_url": "https://i4c.mha.gov.in/"
+    },
+    {
+      "id": "no_safe_account",
+      "claim_en": "Police, CBI or RBI ask you to move money to a safe or verification account",
+      "claim_hi": "पुलिस, CBI या RBI आपसे पैसे 'सेफ' या 'वेरिफिकेशन' खाते में डलवाते हैं",
+      "fact_en": "Police, CBI, ED or RBI never ask you to transfer money to a 'safe account', 'RBI account' or 'verification account'.",
+      "fact_hi": "पुलिस, CBI, ED या RBI कभी आपसे पैसे किसी 'सेफ अकाउंट', 'RBI अकाउंट' या 'वेरिफिकेशन अकाउंट' में भेजने को नहीं कहते।",
+      "keywords": ["safe account", "rbi account", "verification account", "transfer money", "सेफ अकाउंट", "वेरिफिकेशन"],
+      "source_name": "RBI: Beware of fraudsters (awareness)",
+      "source_url": "https://rbikehtahai.rbi.org.in/"
+    },
+    {
+      "id": "bank_never_asks_otp",
+      "claim_en": "Your bank needs your OTP, PIN or CVV to help you",
+      "claim_hi": "बैंक को मदद के लिए आपका OTP, PIN या CVV चाहिए",
+      "fact_en": "Banks never ask for your OTP, PIN, CVV or password over a call, SMS or chat.",
+      "fact_hi": "बैंक कभी कॉल, SMS या चैट पर आपका OTP, PIN, CVV या पासवर्ड नहीं माँगते।",
+      "keywords": ["otp", "pin", "cvv", "password", "ओटीपी"],
+      "source_name": "RBI: Safe digital banking practices",
+      "source_url": "https://rbikehtahai.rbi.org.in/"
+    },
+    {
+      "id": "upi_pin_not_to_receive",
+      "claim_en": "You must enter your UPI PIN or scan a QR code to receive money",
+      "claim_hi": "पैसे पाने के लिए UPI PIN डालना या QR स्कैन करना पड़ता है",
+      "fact_en": "You never need to enter a UPI PIN or scan a QR code to receive money. The PIN is only for sending money.",
+      "fact_hi": "पैसे पाने के लिए UPI PIN डालने या QR स्कैन करने की ज़रूरत कभी नहीं होती। PIN केवल पैसे भेजने के लिए है।",
+      "keywords": ["upi pin", "scan", "qr", "receive money", "collect request", "यूपीआई पिन"],
+      "source_name": "NPCI: UPI safety awareness",
+      "source_url": "https://www.npci.org.in/what-we-do/upi/safety-and-security"
+    },
+    {
+      "id": "trai_no_phone_disconnect",
+      "claim_en": "TRAI or DoT will disconnect your number after a call",
+      "claim_hi": "TRAI या DoT कॉल करके आपका नंबर बंद कर देंगे",
+      "fact_en": "TRAI does not disconnect mobile numbers by phone call and does not make such calls. Report suspicious calls on the Sanchar Saathi portal.",
+      "fact_hi": "TRAI फोन कॉल से मोबाइल नंबर बंद नहीं करता और ऐसी कॉल नहीं करता। संदिग्ध कॉल की शिकायत संचार साथी पोर्टल पर करें।",
+      "keywords": ["trai", "disconnect", "sim", "dot", "सिम बंद"],
+      "source_name": "Department of Telecommunications: Sanchar Saathi",
+      "source_url": "https://sancharsaathi.gov.in/"
+    },
+    {
+      "id": "customs_no_courier_calls",
+      "claim_en": "Customs, police or a courier firm will call to settle a drug parcel case",
+      "claim_hi": "कस्टम, पुलिस या कूरियर कंपनी फोन पर ड्रग पार्सल का मामला निपटाएगी",
+      "fact_en": "Government agencies do not settle cases over phone or WhatsApp, and do not demand payment to 'clear' a parcel. Real notices are served in writing through official channels.",
+      "fact_hi": "सरकारी एजेंसियाँ फोन या व्हाट्सएप पर मामले नहीं निपटातीं और पार्सल 'क्लियर' करने के लिए पैसे नहीं माँगतीं। असली नोटिस लिखित रूप में आधिकारिक माध्यम से आते हैं।",
+      "keywords": ["parcel", "courier", "fedex", "customs", "drugs", "पार्सल", "कूरियर"],
+      "source_name": "I4C, Ministry of Home Affairs: Cyber Dost advisory",
+      "source_url": "https://i4c.mha.gov.in/"
+    },
+    {
+      "id": "guaranteed_returns_illegal",
+      "claim_en": "A WhatsApp group can guarantee stock market returns or IPO allotment",
+      "claim_hi": "व्हाट्सएप ग्रुप शेयर बाज़ार में पक्का मुनाफ़ा या IPO अलॉटमेंट दिला सकता है",
+      "fact_en": "No registered adviser can guarantee market returns. Check any adviser or platform on the SEBI registered-intermediaries list before investing.",
+      "fact_hi": "कोई पंजीकृत सलाहकार बाज़ार में पक्के मुनाफ़े की गारंटी नहीं दे सकता। निवेश से पहले SEBI की पंजीकृत मध्यस्थ सूची में सलाहकार या प्लेटफ़ॉर्म जाँचें।",
+      "keywords": ["guaranteed", "returns", "ipo", "insider", "vip group", "profit", "गारंटी", "मुनाफ़ा"],
+      "source_name": "SEBI: Investor awareness",
+      "source_url": "https://investor.sebi.gov.in/"
+    },
+    {
+      "id": "report_1930",
+      "claim_en": "There is nothing you can do after money is sent",
+      "claim_hi": "पैसे भेजने के बाद कुछ नहीं किया जा सकता",
+      "fact_en": "Reporting quickly on helpline 1930 or cybercrime.gov.in can help freeze the money. Speed matters: the first hour is the 'golden hour'.",
+      "fact_hi": "हेल्पलाइन 1930 या cybercrime.gov.in पर जल्दी शिकायत करने से पैसा फ्रीज़ कराने में मदद मिल सकती है। पहला घंटा 'गोल्डन आवर' होता है।",
+      "keywords": ["1930", "report", "complaint", "golden hour", "freeze"],
+      "source_name": "National Cyber Crime Reporting Portal",
+      "source_url": "https://cybercrime.gov.in/"
+    }
+  ]
+}

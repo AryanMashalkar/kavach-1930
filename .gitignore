@@ -1,0 +1,7 @@
+node_modules/
+.next/
+.env
+.env.local
+.vercel/
+Build 2036.txt
+*.txt.key

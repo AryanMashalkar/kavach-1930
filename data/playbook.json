@@ -1,0 +1,110 @@
+{
+  "version": "2026.11.1",
+  "updated": "2026-11-28",
+  "patterns": [
+    {
+      "id": "digital_arrest",
+      "name_en": "Digital arrest (fake CBI / ED / police on video call)",
+      "name_hi": "डिजिटल अरेस्ट (वीडियो कॉल पर नकली CBI / ED / पुलिस)",
+      "markers": ["you are under digital arrest", "do not disconnect the video call", "CBI / ED / narcotics officer", "your Aadhaar is linked to a crime", "transfer money to a safe account for verification", "do not tell your family"],
+      "ask": "money",
+      "severity": 10
+    },
+    {
+      "id": "courier_drugs",
+      "name_en": "Courier parcel with drugs (fake FedEx / customs)",
+      "name_hi": "कूरियर पार्सल में ड्रग्स (नकली FedEx / कस्टम)",
+      "markers": ["a parcel in your name was seized", "drugs or fake passports found", "press 1 to talk to the customs officer", "case will be transferred to the police"],
+      "ask": "money",
+      "severity": 9
+    },
+    {
+      "id": "sim_disconnection",
+      "name_en": "TRAI / DoT SIM disconnection threat",
+      "name_hi": "TRAI / DoT द्वारा सिम बंद करने की धमकी",
+      "markers": ["your number will be disconnected in two hours", "illegal activity registered on your SIM", "press 9 to speak to TRAI"],
+      "ask": "personal data or money",
+      "severity": 7
+    },
+    {
+      "id": "kyc_update",
+      "name_en": "KYC / PAN update link",
+      "name_hi": "KYC / PAN अपडेट लिंक",
+      "markers": ["your account will be blocked today", "update KYC immediately", "click the link to update PAN", "install the support app"],
+      "ask": "OTP or app install",
+      "severity": 8
+    },
+    {
+      "id": "electricity_bill",
+      "name_en": "Electricity bill disconnection",
+      "name_hi": "बिजली बिल कनेक्शन कटने का संदेश",
+      "markers": ["power will be cut tonight", "previous month bill not updated", "call this officer number now"],
+      "ask": "app install or payment",
+      "severity": 6
+    },
+    {
+      "id": "fake_customer_care",
+      "name_en": "Fake customer care number",
+      "name_hi": "नकली कस्टमर केयर नंबर",
+      "markers": ["refund requires screen share", "install AnyDesk or TeamViewer", "customer care number found on a search page"],
+      "ask": "screen share or OTP",
+      "severity": 8
+    },
+    {
+      "id": "investment_group",
+      "name_en": "Stock / IPO WhatsApp investment group",
+      "name_hi": "शेयर / IPO व्हाट्सएप निवेश ग्रुप",
+      "markers": ["guaranteed returns", "insider IPO allotment", "join our VIP group", "deposit in the trading app", "limited seats today"],
+      "ask": "money",
+      "severity": 8
+    },
+    {
+      "id": "task_job",
+      "name_en": "Part-time online \"task\" job",
+      "name_hi": "पार्ट-टाइम ऑनलाइन \"टास्क\" नौकरी",
+      "markers": ["earn money by liking videos", "small prepaid task first", "commission paid after deposit", "telegram task group"],
+      "ask": "money",
+      "severity": 7
+    },
+    {
+      "id": "loan_app",
+      "name_en": "Loan-app harassment",
+      "name_hi": "लोन ऐप से उत्पीड़न",
+      "markers": ["we will send morphed photos to your contacts", "repay immediately with extra charges", "access to contacts and gallery"],
+      "ask": "money",
+      "severity": 7
+    },
+    {
+      "id": "sextortion",
+      "name_en": "Sextortion video call",
+      "name_hi": "सेक्सटॉर्शन वीडियो कॉल",
+      "markers": ["recorded video will be shared", "pay to delete the video", "unknown video call from a woman"],
+      "ask": "money",
+      "severity": 8
+    },
+    {
+      "id": "upi_collect_qr",
+      "name_en": "UPI collect request / \"scan QR to receive money\"",
+      "name_hi": "UPI कलेक्ट रिक्वेस्ट / \"पैसे पाने के लिए QR स्कैन करें\"",
+      "markers": ["scan this QR to receive your payment", "enter your UPI PIN to accept", "I sent money by mistake, please return it", "approve the collect request"],
+      "ask": "UPI PIN",
+      "severity": 9
+    },
+    {
+      "id": "lottery_gift",
+      "name_en": "Lottery / customs gift scam",
+      "name_hi": "लॉटरी / कस्टम गिफ्ट घोटाला",
+      "markers": ["you have won a lottery", "gift stuck at customs", "pay a clearance fee", "foreign sender"],
+      "ask": "money",
+      "severity": 6
+    },
+    {
+      "id": "benign_bank_notice",
+      "name_en": "Genuine bank service call (benign reference)",
+      "name_hi": "असली बैंक सेवा कॉल (सुरक्षित संदर्भ)",
+      "markers": ["no request for OTP, PIN or CVV", "asks you to visit the branch or use the official app yourself", "no threat, no urgency"],
+      "ask": "none",
+      "severity": 0
+    }
+  ]
+}
