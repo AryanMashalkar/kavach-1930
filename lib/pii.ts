@@ -30,7 +30,8 @@ export function maskPii(input: string): MaskResult {
   return { text: out, count };
 }
 
-const PHONE = /(?<![\w@])(?:\+91[\s-]?)?[6-9][0-9X]{9}(?!\w)/g;
+// Dialable mobiles, plus the fictional non-dialable "+91 0xxxx xxxxx" numbers used by every sample.
+const PHONE = /(?<![\w@])(?:\+91[\s-]?0\d{4}[\s-]?\d{5}|(?:\+91[\s-]?)?[6-9][0-9X]{9})(?!\w)/g;
 const UPI = /\b[a-zA-Z0-9._-]{2,}@[a-zA-Z]{2,}\b/g;
 const URL_RE = /\bhttps?:\/\/[^\s)>\]"']+|\b(?:[a-z0-9-]+\.)+(?:in|com|net|org|co|xyz|top|info|link|example)(?:\/[^\s)>\]"']*)?/gi;
 

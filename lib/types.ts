@@ -81,6 +81,21 @@ export interface ActionOut {
   complaint: { en: ComplaintDraft; hi: ComplaintDraft } | null;
 }
 
+/** The single structured result of the one live model call (all agent sections together). */
+export interface FullOut {
+  pattern_ids: string[];
+  claims: ClaimCheck[];
+  score: number;
+  confidence: number;
+  summary_en: string;
+  summary_hi: string;
+  evidence: Evidence[];
+  actions: ActionItem[];
+  complaint: { en: ComplaintDraft; hi: ComplaintDraft } | null;
+}
+/** Sections of the single result, revealed in this order as they are parsed. */
+export type SectionId = "pattern" | "verifier" | "scorer" | "action";
+
 export interface Suspects {
   phones: string[];
   upi_ids: string[];
@@ -123,6 +138,7 @@ export type PipelineInput =
   | { kind: "audio" | "image"; mimeType: string; data: Buffer; fileName: string };
 
 export const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
+export const MAX_GUARD_CHUNK_BYTES = 6 * 1024 * 1024;
 export const AUDIO_TYPES = ["audio/mpeg", "audio/mp3", "audio/mp4", "audio/x-m4a", "audio/m4a", "audio/wav", "audio/x-wav", "audio/wave", "audio/ogg", "audio/webm", "video/webm"];
 export const AUDIO_EXTS = ["mp3", "m4a", "wav", "ogg", "webm"];
 export const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];

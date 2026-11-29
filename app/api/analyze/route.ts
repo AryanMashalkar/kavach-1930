@@ -1,38 +1,40 @@
 import { analyze } from "@/lib/analyze-service";
-import {
-  AUDIO_EXTS,
-  AUDIO_TYPES,
-  IMAGE_EXTS,
-  IMAGE_TYPES,
-  MAX_UPLOAD_BYTES,
-  type PipelineInput,
-  type StreamEvent,
-} from "@/lib/types";
+import { validateUpload } from "@/lib/upload";
+import { MAX_UPLOAD_BYTES, type PipelineInput, type StreamEvent } from "@/lib/types";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
 export const dynamic = "force-dynamic";
 
-const ext = (name: string) => name.split(".").pop()?.toLowerCase() ?? "";
-
-function bad(message: string, status = 400) {
-  const body: StreamEvent = { type: "error", code: "invalid_input", message };
-  return new Response(JSON.stringify(body) + "\n", { status, headers: { "Content-Type": "application/x-ndjson" } });
+/** Validation failures are plain JSON with a 4xx status (never a 500), shaped like a stream error event. */
+function bad(message: string, status: 400 | 413 | 415 = 400) {
+  const body: StreamEvent & { error: string } = { type: "error", code: "invalid_input", message, error: message };
+  return Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
 async function parseInput(req: Request): Promise<PipelineInput | Response> {
-  const contentType = req.headers.get("content-type") ?? "";
+  const contentType = (req.headers.get("content-type") ?? "").toLowerCase();
+
   if (contentType.includes("multipart/form-data")) {
-    const form = await req.formData();
+    // Reject oversized bodies from the declared length before reading them (multipart adds small overhead).
+    const declared = Number(req.headers.get("content-length") ?? 0);
+    if (declared > MAX_UPLOAD_BYTES + 64 * 1024) return bad("This file is larger than 15 MB. Please choose a smaller one.", 413);
+    let form: FormData;
+    try {
+      form = await req.formData();
+    } catch {
+      return bad("The upload could not be read. Please try again with an audio file or screenshot.");
+    }
     const file = form.get("file");
     if (!(file instanceof File)) return bad("No file was received.");
-    if (file.size > MAX_UPLOAD_BYTES) return bad("This file is larger than 15 MB. Please choose a smaller one.", 413);
-    const e = ext(file.name);
-    const isAudio = AUDIO_TYPES.includes(file.type) || AUDIO_EXTS.includes(e);
-    const isImage = IMAGE_TYPES.includes(file.type) || IMAGE_EXTS.includes(e);
-    if (!isAudio && !isImage) return bad("Unsupported file type. Use mp3, m4a, wav, ogg or webm audio, or a png/jpg/webp screenshot.", 415);
-    const mimeType = file.type || (isAudio ? `audio/${e === "m4a" ? "mp4" : e}` : `image/${e === "jpg" ? "jpeg" : e}`);
-    return { kind: isAudio ? "audio" : "image", mimeType: mimeType.replace("video/webm", "audio/webm"), data: Buffer.from(await file.arrayBuffer()), fileName: file.name };
+    const head = new Uint8Array(await file.slice(0, 512).arrayBuffer());
+    const check = validateUpload({ name: file.name, type: file.type, size: file.size }, head);
+    if (!check.ok) return bad(check.message!, check.status as 400 | 413 | 415);
+    return { kind: check.kind!, mimeType: check.mimeType!, data: Buffer.from(await file.arrayBuffer()), fileName: file.name };
+  }
+
+  if (!contentType.includes("application/json")) {
+    return bad("Unsupported request. Send JSON with text or a sample id, or a multipart upload with an audio file or screenshot.", 415);
   }
   const body = (await req.json().catch(() => null)) as { text?: unknown; sampleId?: unknown } | null;
   const text = typeof body?.text === "string" ? body.text : "";

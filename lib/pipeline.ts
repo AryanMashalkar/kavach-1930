@@ -8,7 +8,9 @@ import type {
   AnalysisResult,
   ComplaintDraft,
   Evidence,
+  FullOut,
   PipelineInput,
+  SectionId,
   Verdict,
 } from "./types";
 
@@ -17,6 +19,37 @@ export type Emit = (e: import("./types").StreamEvent) => void;
 export const verdictFromScore = (score: number): Verdict => (score >= 70 ? "SCAM" : score >= 30 ? "SUSPICIOUS" : "LIKELY SAFE");
 
 const clamp = (n: unknown, lo: number, hi: number) => Math.min(hi, Math.max(lo, Number.isFinite(Number(n)) ? Number(n) : lo));
+
+async function runSections(raw: string, provider: Provider, emit: Emit): Promise<FullOut> {
+  const order: SectionId[] = ["pattern", "verifier", "scorer", "action"];
+  const summaries: Record<SectionId, (p: Partial<FullOut>) => string> = {
+    pattern: (p) => {
+      const n = (p.pattern_ids ?? []).length;
+      return n ? `Matched ${n} playbook pattern${n > 1 ? "s" : ""}` : "No playbook pattern matched";
+    },
+    verifier: (p) => `${(p.claims ?? []).length} authority claim${(p.claims ?? []).length === 1 ? "" : "s"} checked against the fact base`,
+    scorer: (p) => `Risk ${Math.round(clamp(p.score, 0, 100))}/100, ${(p.evidence ?? []).length} evidence quote${(p.evidence ?? []).length === 1 ? "" : "s"} to verify`,
+    action: (p) => `${(p.actions ?? []).length} actions ordered by urgency${p.complaint ? ", complaint drafted (EN + HI)" : ""}`,
+  };
+  const done = new Set<SectionId>();
+  let mark = Date.now();
+  const reveal = (section: SectionId, partial: Partial<FullOut>) => {
+    if (done.has(section)) return;
+    done.add(section);
+    const now = Date.now();
+    emit({ type: "step", agent: AGENT_OF[section], status: "done", ms: now - mark, summary: summaries[section](partial) });
+    mark = now;
+    const next = order[order.indexOf(section) + 1];
+    if (next) emit({ type: "step", agent: AGENT_OF[next], status: "start" });
+  };
+  emit({ type: "step", agent: AGENT_OF.pattern, status: "start" });
+  const full = await provider.analyze(raw, reveal);
+  // A provider that returns everything at once still reveals the steps in order.
+  for (const section of order) reveal(section, full);
+  return full;
+}
+
+const AGENT_OF: Record<SectionId, AgentId> = { pattern: "pattern", verifier: "verifier", scorer: "scorer", action: "action" };
 
 async function step<T>(agent: AgentId, emit: Emit, run: () => Promise<T>, summarise: (out: T) => string): Promise<T> {
   emit({ type: "step", agent, status: "start" });
@@ -39,33 +72,32 @@ export async function runPipeline(
   const raw = intake.transcript;
   if (raw.trim().length < 10) throw new Error("The input did not contain enough readable text to analyse.");
 
-  // 2. Pattern
-  const pattern = await step("pattern", emit, () => provider.pattern(raw), (o) => (o.pattern_ids.length ? `Matched ${o.pattern_ids.length} playbook pattern${o.pattern_ids.length > 1 ? "s" : ""}` : "No playbook pattern matched"));
-  const patternIds = (pattern.pattern_ids ?? []).filter((id) => getPattern(id));
+  // 2-5. ONE structured model call returns pattern, claims, score, evidence, actions and complaint.
+  // The four trace steps are revealed as each section is parsed from the result (real per-section timing).
+  const sections = await runSections(raw, provider, emit);
 
-  // 3. Claim-Verifier (quotes must be verbatim; fact ids must exist)
-  const verify = await step("verifier", emit, () => provider.verify(raw, patternIds), (o) => `${o.claims.length} authority claim${o.claims.length === 1 ? "" : "s"} checked against the fact base`);
-  const claimCheck = verifyQuotes(verify.claims ?? [], raw);
+  const patternIds = (sections.pattern_ids ?? []).filter((id) => getPattern(id));
+
+  // Claim-Verifier: quotes must be verbatim; fact ids must exist.
+  const claimCheck = verifyQuotes(sections.claims ?? [], raw);
   const claims = claimCheck.kept.filter((c) => getFact(c.fact_id));
 
-  // 4. Risk Scorer + verbatim evidence verification
+  // Risk Scorer: verbatim evidence verification and verdict derived from the score.
   let quotesDropped = claimCheck.dropped.length;
-  const scored = await step(
-    "scorer",
-    emit,
-    () => provider.score(raw, { patternIds, claims }),
-    (o) => `Risk ${Math.round(clamp(o.score, 0, 100))}/100, ${o.evidence.length} evidence quote${o.evidence.length === 1 ? "" : "s"} to verify`,
-  );
-  const evCheck = verifyQuotes<Evidence>(scored.evidence ?? [], raw);
+  const evCheck = verifyQuotes<Evidence>(sections.evidence ?? [], raw);
   quotesDropped += evCheck.dropped.length;
-  let score = Math.round(clamp(scored.score, 0, 100));
+  let score = Math.round(clamp(sections.score, 0, 100));
   // A scam verdict must be backed by at least one verified red-flag quote.
   if (score >= 70 && !evCheck.kept.some((e) => e.kind === "flag")) score = 55;
   const verdict = verdictFromScore(score);
   const evidence = evCheck.kept.map((e) => ({ ...e, fact_id: getFact(e.fact_id)?.id ?? null }));
 
-  // 5. Action
-  const act = await step("action", emit, () => provider.act(raw, { patternIds, claims, verdict, score }), (o) => `${o.actions.length} actions ordered by urgency${o.complaint ? ", complaint drafted (EN + HI)" : ""}`);
+  // Action: a LIKELY SAFE verdict never carries a complaint.
+  const act = {
+    actions: sections.actions ?? [],
+    complaint: verdict === "LIKELY SAFE" ? null : (sections.complaint ?? null),
+  };
+  const scored = { summary_en: sections.summary_en ?? "", summary_hi: sections.summary_hi ?? "", confidence: sections.confidence };
 
   // 6. PII Guard (suspects come from the raw transcript; victim identifiers are masked everywhere)
   const guarded = await step("pii", emit, async () => {
