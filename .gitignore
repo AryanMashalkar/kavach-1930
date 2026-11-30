@@ -7,3 +7,14 @@ Build 2036.txt
 *.txt.key
 next-env.d.ts
 tsconfig.tsbuildinfo
+
+# Remotion video project
+video/node_modules
+video/out
+
+# local working files
+pge-workspace/
+AGENTS.md
+deck/render/
+deck/template.pptx
+deck/thumb-bg.png

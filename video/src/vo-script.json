@@ -1,0 +1,107 @@
+[
+  {
+    "id": "v01",
+    "shot": "call",
+    "at": 16,
+    "say": "August 2024. A textile chairman gets a call from the C B I.",
+    "sub": "August 2024. A textile chairman gets a call from the \"CBI\"."
+  },
+  {
+    "id": "v02",
+    "shot": "court",
+    "at": 10,
+    "say": "Then, a fake Supreme Court hearing. On Skype.",
+    "sub": "Then, a fake \"Supreme Court\" hearing. On Skype."
+  },
+  {
+    "id": "v03",
+    "shot": "loss",
+    "at": 8,
+    "say": "He moves seven crore rupees.",
+    "sub": "He moves ₹7 crore."
+  },
+  {
+    "id": "v04",
+    "shot": "recovery",
+    "at": 6,
+    "say": "Police recover over five crore. Two arrests.",
+    "sub": "Police recover over ₹5 crore. Two arrests."
+  },
+  {
+    "id": "v05",
+    "shot": "national",
+    "at": 6,
+    "say": "In 2024, India lost over nineteen hundred crore to digital arrest.",
+    "sub": "In 2024, India lost over ₹1,900 crore to \"digital arrest\"."
+  },
+  {
+    "id": "v06",
+    "shot": "turn",
+    "at": 8,
+    "say": "What if he had Kavach?",
+    "sub": "What if he had Kavach?"
+  },
+  {
+    "id": "v07",
+    "shot": "guard",
+    "at": 14,
+    "say": "Live Call Guard listens on speaker. In this simulated call, every scam line pushes the risk higher. Fake officer. Digital arrest. Tell no one.",
+    "sub": "Live Call Guard listens on speaker. In this simulated call, every scam line pushes the risk higher. Fake officer. \"Digital arrest\". \"Tell no one.\""
+  },
+  {
+    "id": "v08",
+    "shot": "alarm",
+    "at": 20,
+    "say": "Then, the alarm. Hang up now. यह फ्रॉड है.",
+    "sub": "Then, the alarm. Hang up now. यह फ्रॉड है। (This is fraud.)"
+  },
+  {
+    "id": "v09",
+    "shot": "card2",
+    "at": 4,
+    "say": "WhatsApp scam? Kavach Decoy keeps the scammer talking. You send each reply.",
+    "sub": "WhatsApp scam? Kavach Decoy keeps the scammer talking. You send each reply."
+  },
+  {
+    "id": "v10",
+    "shot": "decoyIntel",
+    "at": 30,
+    "say": "Meanwhile, Kavach extracts his name, I D, number and link, for a 1930 complaint.",
+    "sub": "Meanwhile, Kavach extracts his name, ID, number and link, for a 1930 complaint."
+  },
+  {
+    "id": "v11",
+    "shot": "qrScan",
+    "at": 20,
+    "say": "A refund QR? Kavach reads it first. Scanning this sends money from you, not to you.",
+    "sub": "A \"refund\" QR? Kavach reads it first. Scanning this sends money FROM you, not to you."
+  },
+  {
+    "id": "v12",
+    "shot": "xray",
+    "at": 10,
+    "say": "Link X-ray traces the redirects. In this demo, the look-alike bank site is three days old.",
+    "sub": "Link X-ray traces the redirects. In this demo, the look-alike bank site is 3 days old."
+  },
+  {
+    "id": "v13",
+    "shot": "console",
+    "at": 20,
+    "say": "For banks, Kavach links cases into fraud rings, and exports them as STIX.",
+    "sub": "For banks, Kavach links cases into fraud rings, and exports them as STIX."
+  },
+  {
+    "id": "v14",
+    "shot": "proof",
+    "at": 8,
+    "say": "A per-check API for banks, UPI apps and telcos.",
+    "sub": "A per-check API for banks, UPI apps and telcos."
+  },
+  {
+    "id": "v15",
+    "shot": "outro",
+    "at": 30,
+    "say": "Kavach nineteen-thirty. Hang up. Report. Recover.",
+    "sub": "Kavach-1930. Hang up. Report. Recover."
+  }
+]
