@@ -102,7 +102,11 @@ export function LandingClient() {
               <span className="rounded-full bg-warn-soft px-2 py-0.5 text-xs font-bold text-warn">{t("teaser_api_badge")}</span>
             </h2>
             <p className="mt-2 text-sm text-muted">{t("teaser_api_d")}</p>
-            <Link href="/business" className="tap mt-1 text-sm font-bold text-accent-text underline">{lang === "hi" ? "निवेशक पेज देखें" : "See the business case"}</Link>
+            <div className="mt-1 flex flex-wrap gap-x-3">
+              <Link href="/developers" className="tap text-sm font-bold text-accent-text underline">{lang === "hi" ? "API देखें" : "See the API"}</Link>
+              <Link href="/console" className="tap text-sm font-bold text-accent-text underline">{lang === "hi" ? "फ़्रॉड कंसोल" : "Fraud console"}</Link>
+              <Link href="/business" className="tap text-sm font-bold text-accent-text underline">{lang === "hi" ? "निवेशक पेज देखें" : "See the business case"}</Link>
+            </div>
           </div>
         </div>
       </section>

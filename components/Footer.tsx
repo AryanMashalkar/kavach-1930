@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useLang } from "@/lib/i18n";
+import { InstallButton } from "./InstallButton";
 import { useL } from "./useL";
 
 export function Footer() {
@@ -14,6 +15,11 @@ export function Footer() {
     ["/business", L("Business", "व्यवसाय")],
     ["/architecture", L("Architecture", "आर्किटेक्चर")],
     ["/eval", L("Evaluation", "मूल्यांकन")],
+    ["/lookup", L("Suspect Lookup", "संदिग्ध जाँच")],
+    ["/academy", L("Academy", "अकादमी")],
+    ["/pulse", L("Scam Pulse", "ठगी नब्ज़")],
+    ["/console", L("Fraud Console", "फ़्रॉड कंसोल")],
+    ["/developers", L("API", "API")],
   ];
   return (
     <footer className="no-print mx-auto max-w-5xl px-4 py-10 text-sm text-muted">
@@ -21,6 +27,7 @@ export function Footer() {
         {links.map(([href, label]) => (
           <Link key={href} href={href} className="tap px-2 font-bold text-ink underline">{label}</Link>
         ))}
+        <InstallButton />
       </nav>
       <p>
         {t("footer")}{" "}
