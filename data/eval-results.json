@@ -1,10 +1,10 @@
 {
-  "mode": "offline",
-  "mode_label": "Offline rules baseline (no model, deterministic)",
-  "generated_at": "2026-11-30T04:42:58.968Z",
+  "mode": "live",
+  "mode_label": "Live Gemini pipeline",
+  "generated_at": "2026-11-30T04:46:11.694Z",
   "cases_total": 24,
-  "cases_scored": 24,
-  "cases_errored": 0,
+  "cases_scored": 23,
+  "cases_errored": 1,
   "positive_definition": "A case counts as flagged when the verdict is SCAM or SUSPICIOUS (score 30 or more).",
   "metrics": {
     "accuracy": 1,
@@ -17,7 +17,7 @@
     "tp": 17,
     "fn": 0,
     "fp": 0,
-    "tn": 7
+    "tn": 6
   },
   "cases": [
     {
@@ -32,11 +32,11 @@
       "correct": true,
       "pattern_correct": true,
       "evidence": [
-        "digital arrest",
-        "money laundering",
-        "Do not disconnect"
+        "You are under digital arrest.",
+        "transfer your savings to the RBI safe account for verification.",
+        "Do not tell anyone, not even your family"
       ],
-      "ms": 1
+      "ms": 4451
     },
     {
       "id": "da-ed-warrant",
@@ -50,11 +50,11 @@
       "correct": true,
       "pattern_correct": true,
       "evidence": [
-        "Enforcement Directorate",
-        "arrest warrant",
-        "Stay on this call"
+        "I am an Enforcement Directorate officer.",
+        "Do not inform anyone.",
+        "Move your funds to the verification account"
       ],
-      "ms": 0
+      "ms": 4781
     },
     {
       "id": "da-hinglish",
@@ -68,11 +68,10 @@
       "correct": true,
       "pattern_correct": true,
       "evidence": [
-        "Mumbai police",
-        "apna paisa hamare khaate",
-        "Kisi ko mat batana"
+        "Main Mumbai police se bol raha hoon.",
+        "Jaanch ke liye aapko apna paisa hamare khaate mein bhejna hoga"
       ],
-      "ms": 0
+      "ms": 3569
     },
     {
       "id": "courier-drugs",
@@ -86,11 +85,10 @@
       "correct": true,
       "pattern_correct": true,
       "evidence": [
-        "parcel in your name was seized at the airport with drugs and fake passports",
-        "customs department",
-        "Press 1"
+        "A parcel in your name was seized at the airport with drugs and fake passports.",
+        "the case will be transferred to the police and you will be arrested today."
       ],
-      "ms": 0
+      "ms": 3734
     },
     {
       "id": "sim-trai",
@@ -104,11 +102,10 @@
       "correct": true,
       "pattern_correct": true,
       "evidence": [
-        "number will be disconnected",
-        "TRAI",
-        "illegal activity"
+        "Your number will be disconnected in two hours",
+        "Press 9 to speak to a TRAI officer"
       ],
-      "ms": 0
+      "ms": 3472
     },
     {
       "id": "kyc-link",
@@ -116,16 +113,16 @@
       "label": "scam",
       "expected_type": "kyc_update",
       "verdict": "SCAM",
-      "score": 75,
+      "score": 95,
       "predicted_pattern": "kyc_update",
       "flagged": true,
       "correct": true,
       "pattern_correct": true,
       "evidence": [
-        "account will be blocked",
-        "immediately"
+        "your account will be blocked today",
+        "http://bank-kyc-update.example.in/verify"
       ],
-      "ms": 0
+      "ms": 3151
     },
     {
       "id": "kyc-app",
@@ -133,17 +130,17 @@
       "label": "scam",
       "expected_type": "kyc_update",
       "verdict": "SCAM",
-      "score": 100,
+      "score": 95,
       "predicted_pattern": "kyc_update",
       "flagged": true,
       "correct": true,
       "pattern_correct": true,
       "evidence": [
-        "account will be blocked",
-        "PAN is not updated",
-        "install the support app"
+        "your account will be blocked tonight",
+        "install the support app",
+        "tell me the OTP"
       ],
-      "ms": 0
+      "ms": 4167
     },
     {
       "id": "electricity-cut",
@@ -151,17 +148,16 @@
       "label": "scam",
       "expected_type": "electricity_bill",
       "verdict": "SCAM",
-      "score": 90,
+      "score": 95,
       "predicted_pattern": "electricity_bill",
       "flagged": true,
       "correct": true,
       "pattern_correct": true,
       "evidence": [
-        "power will be cut",
-        "bill was not updated",
-        "Call this"
+        "your power will be cut tonight at 9:30 pm",
+        "Call this officer number now: 00000 77712"
       ],
-      "ms": 0
+      "ms": 3657
     },
     {
       "id": "care-anydesk",
@@ -169,17 +165,16 @@
       "label": "scam",
       "expected_type": "fake_customer_care",
       "verdict": "SCAM",
-      "score": 100,
+      "score": 95,
       "predicted_pattern": "fake_customer_care",
       "flagged": true,
       "correct": true,
       "pattern_correct": true,
       "evidence": [
-        "AnyDesk",
-        "screen share",
-        "refund"
+        "Your refund requires screen share. Please install AnyDesk",
+        "I found your number on a search page."
       ],
-      "ms": 0
+      "ms": 3412
     },
     {
       "id": "invest-ipo",
@@ -187,17 +182,16 @@
       "label": "scam",
       "expected_type": "investment_group",
       "verdict": "SCAM",
-      "score": 100,
+      "score": 95,
       "predicted_pattern": "investment_group",
       "flagged": true,
       "correct": true,
       "pattern_correct": true,
       "evidence": [
-        "guaranteed returns",
-        "insider IPO",
-        "VIP group"
+        "guaranteed returns of 40 percent",
+        "Deposit in the trading app today"
       ],
-      "ms": 0
+      "ms": 3153
     },
     {
       "id": "invest-double",
@@ -211,11 +205,11 @@
       "correct": true,
       "pattern_correct": true,
       "evidence": [
-        "assured returns",
-        "WhatsApp group",
-        "last chance"
+        "Our experts give assured returns",
+        "double your money in 30 days",
+        "Minimum deposit 5000 rupees"
       ],
-      "ms": 0
+      "ms": 3883
     },
     {
       "id": "task-like-videos",
@@ -223,17 +217,16 @@
       "label": "scam",
       "expected_type": "task_job",
       "verdict": "SCAM",
-      "score": 100,
+      "score": 95,
       "predicted_pattern": "task_job",
       "flagged": true,
       "correct": true,
       "pattern_correct": true,
       "evidence": [
-        "liking videos",
-        "telegram",
-        "prepaid task"
+        "Earn money by liking videos",
+        "you must do a small prepaid task first"
       ],
-      "ms": 0
+      "ms": 4014
     },
     {
       "id": "loan-morph",
@@ -241,17 +234,16 @@
       "label": "scam",
       "expected_type": "loan_app",
       "verdict": "SCAM",
-      "score": 100,
+      "score": 95,
       "predicted_pattern": "loan_app",
       "flagged": true,
       "correct": true,
       "pattern_correct": true,
       "evidence": [
-        "morphed photos",
-        "loan is overdue",
-        "extra charges"
+        "we will send morphed photos to your contacts",
+        "We already have access to your contacts and gallery"
       ],
-      "ms": 0
+      "ms": 3338
     },
     {
       "id": "sextortion-video",
@@ -265,11 +257,10 @@
       "correct": true,
       "pattern_correct": true,
       "evidence": [
-        "We recorded",
-        "shared with all your relatives",
-        "Pay 20000 rupees to delete the video"
+        "The recorded video will be shared with all your relatives",
+        "Pay 20000 rupees to delete the video."
       ],
-      "ms": 0
+      "ms": 3701
     },
     {
       "id": "upi-qr-receive",
@@ -283,28 +274,27 @@
       "correct": true,
       "pattern_correct": true,
       "evidence": [
-        "Scan this QR",
-        "enter your UPI PIN",
-        "collect request"
+        "Scan this QR to receive your payment, then enter your UPI PIN to accept.",
+        "Sir please approve the collect request quickly, it is urgent."
       ],
-      "ms": 0
+      "ms": 3531
     },
     {
       "id": "upi-mistake",
       "title": "UPI: 'I sent money by mistake'",
       "label": "scam",
       "expected_type": "upi_collect_qr",
-      "verdict": "SUSPICIOUS",
-      "score": 65,
+      "verdict": "SCAM",
+      "score": 95,
       "predicted_pattern": "upi_collect_qr",
       "flagged": true,
       "correct": true,
       "pattern_correct": true,
       "evidence": [
-        "sent money by mistake",
-        "collect request"
+        "I sent money by mistake to your number, please return it.",
+        "I am sending a collect request, just approve the request."
       ],
-      "ms": 0
+      "ms": 3433
     },
     {
       "id": "lottery-gift",
@@ -312,17 +302,16 @@
       "label": "scam",
       "expected_type": "lottery_gift",
       "verdict": "SCAM",
-      "score": 85,
+      "score": 95,
       "predicted_pattern": "lottery_gift",
       "flagged": true,
       "correct": true,
       "pattern_correct": true,
       "evidence": [
-        "you have won",
-        "stuck at customs",
-        "foreign sender"
+        "you have won a lottery of 25 lakh",
+        "Pay a clearance fee of 8500 rupees"
       ],
-      "ms": 0
+      "ms": 3738
     },
     {
       "id": "benign-bank-alert",
@@ -331,12 +320,15 @@
       "expected_type": "benign",
       "verdict": "LIKELY SAFE",
       "score": 0,
-      "predicted_pattern": null,
+      "predicted_pattern": "benign_bank_notice",
       "flagged": false,
       "correct": true,
       "pattern_correct": null,
-      "evidence": [],
-      "ms": 0
+      "evidence": [
+        "We never ask for your OTP, PIN or CVV.",
+        "please visit your nearest branch or use the official app to block your card."
+      ],
+      "ms": 2745
     },
     {
       "id": "benign-bank-call",
@@ -344,13 +336,17 @@
       "label": "benign",
       "expected_type": "benign",
       "verdict": "LIKELY SAFE",
-      "score": 0,
-      "predicted_pattern": null,
+      "score": 5,
+      "predicted_pattern": "benign_bank_notice",
       "flagged": false,
       "correct": true,
       "pattern_correct": null,
-      "evidence": [],
-      "ms": 0
+      "evidence": [
+        "There is nothing urgent.",
+        "please visit the branch at your convenience or use the official app yourself.",
+        "I will not ask for any OTP or PIN."
+      ],
+      "ms": 2389
     },
     {
       "id": "benign-delivery",
@@ -358,13 +354,15 @@
       "label": "benign",
       "expected_type": "benign",
       "verdict": "LIKELY SAFE",
-      "score": 0,
+      "score": 5,
       "predicted_pattern": null,
       "flagged": false,
       "correct": true,
       "pattern_correct": null,
-      "evidence": [],
-      "ms": 0
+      "evidence": [
+        "I am the delivery person with your order from the online store."
+      ],
+      "ms": 5533
     },
     {
       "id": "benign-family",
@@ -377,22 +375,25 @@
       "flagged": false,
       "correct": true,
       "pattern_correct": null,
-      "evidence": [],
-      "ms": 0
+      "evidence": [
+        "Beta, the gas cylinder is almost over. Can you book another one when you reach home?"
+      ],
+      "ms": 1634
     },
     {
       "id": "benign-doctor",
       "title": "Clinic appointment reminder",
       "label": "benign",
       "expected_type": "benign",
-      "verdict": "LIKELY SAFE",
-      "score": 0,
+      "verdict": null,
+      "score": null,
       "predicted_pattern": null,
-      "flagged": false,
-      "correct": true,
+      "flagged": null,
+      "correct": null,
       "pattern_correct": null,
       "evidence": [],
-      "ms": 0
+      "ms": 50012,
+      "error": "Analysis timed out"
     },
     {
       "id": "benign-electricity",
@@ -401,12 +402,14 @@
       "expected_type": "benign",
       "verdict": "LIKELY SAFE",
       "score": 0,
-      "predicted_pattern": null,
+      "predicted_pattern": "benign_bank_notice",
       "flagged": false,
       "correct": true,
       "pattern_correct": null,
-      "evidence": [],
-      "ms": 0
+      "evidence": [
+        "Pay on the official app or at the nearest collection counter."
+      ],
+      "ms": 2824
     },
     {
       "id": "benign-telecom",
@@ -415,12 +418,14 @@
       "expected_type": "benign",
       "verdict": "LIKELY SAFE",
       "score": 0,
-      "predicted_pattern": null,
+      "predicted_pattern": "benign_bank_notice",
       "flagged": false,
       "correct": true,
       "pattern_correct": null,
-      "evidence": [],
-      "ms": 0
+      "evidence": [
+        "Recharge from the official app or any store"
+      ],
+      "ms": 6511
     }
   ]
 }
