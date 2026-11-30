@@ -68,6 +68,25 @@ export function LandingClient() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-5xl px-4 pb-4 pt-12" aria-labelledby="sec-h" data-testid="security-toolkit">
+        <p className="text-xs font-extrabold uppercase tracking-widest text-accent-text">{lang === "hi" ? "सुरक्षा टूलकिट" : "Security toolkit"}</p>
+        <h2 id="sec-h" className="mt-1 text-2xl font-extrabold tracking-tight">{lang === "hi" ? "भुगतान या क्लिक से पहले जाँचें, और जानें कवच ख़ुद कितना सुरक्षित है" : "Check before you pay or click, and see how Kavach defends itself"}</h2>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+          {[
+            { href: "/xray", t: lang === "hi" ? "लिंक एक्स-रे" : "Link X-ray", d: lang === "hi" ? "संदिग्ध लिंक सुरक्षित खोलें: रीडायरेक्ट, डोमेन की उम्र, प्रमाणपत्र, ब्रांड की नक़ल।" : "Open a suspicious link safely: redirects, domain age, certificate, brand impersonation." },
+            { href: "/qr", t: lang === "hi" ? "QR / UPI स्कैनर" : "QR / UPI Scanner", d: lang === "hi" ? "स्कैन से पहले जानें कि QR आपके खाते से कितना भेजेगा, और किसे।" : "Know how much a QR will send from your account, and to whom, before you scan." },
+            { href: "/security", t: lang === "hi" ? "सुरक्षा" : "Security", d: lang === "hi" ? "ख़तरे का मॉडल, OWASP LLM मानचित्रण, SSRF सुरक्षा, गोपनीयता।" : "Threat model, OWASP LLM mapping, SSRF protections, privacy by design." },
+          ].map((x) => (
+            <li key={x.href}>
+              <Link href={x.href} className="card block h-full p-4 hover:border-accent">
+                <span className="text-lg font-extrabold">{x.t}</span>
+                <span className="mt-1 block text-sm text-muted">{x.d}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="mx-auto max-w-5xl px-4 py-12" aria-labelledby="stats-h">
         <h2 id="stats-h" className="text-2xl font-extrabold tracking-tight">{t("stats_title")}</h2>
         <ul className="mt-5 grid gap-3 sm:grid-cols-3">

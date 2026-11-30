@@ -19,6 +19,8 @@ const DECOY = { href: "/decoy", en: "Decoy", hi: "डिकॉय" };
 
 const MORE: { href: string; en: string; hi: string; d_en: string; d_hi: string }[] = [
   { href: "/decoy", en: "Kavach Decoy", hi: "कवच डिकॉय", d_en: "AI scam-baiting: waste a scammer's time", d_hi: "AI ठग-उलझाव: ठग का समय बर्बाद करें" },
+  { href: "/xray", en: "Link X-ray", hi: "लिंक एक्स-रे", d_en: "Safely inspect a suspicious link", d_hi: "संदिग्ध लिंक को सुरक्षित जाँचें" },
+  { href: "/qr", en: "QR / UPI Scanner", hi: "QR / UPI स्कैनर", d_en: "Know what a QR will do before you pay", d_hi: "भुगतान से पहले जानें QR क्या करेगा" },
   { href: "/lookup", en: "Suspect Lookup", hi: "संदिग्ध जाँच", d_en: "Check a number, UPI ID or link", d_hi: "नंबर, UPI ID या लिंक जाँचें" },
   { href: "/academy", en: "Academy", hi: "अकादमी", d_en: "Scam simulator and certificate", d_hi: "ठगी सिमुलेटर और प्रमाणपत्र" },
   { href: "/pulse", en: "Scam Pulse", hi: "ठगी नब्ज़", d_en: "Trends and state heat map", d_hi: "चलन और राज्यवार हीट मैप" },
@@ -27,6 +29,7 @@ const MORE: { href: string; en: string; hi: string; d_en: string; d_hi: string }
   { href: "/business", en: "Business", hi: "व्यवसाय", d_en: "Market, model and roadmap", d_hi: "बाज़ार, मॉडल और रोडमैप" },
   { href: "/architecture", en: "Architecture", hi: "आर्किटेक्चर", d_en: "How the agents work", d_hi: "एजेंट कैसे काम करते हैं" },
   { href: "/eval", en: "Evaluation", hi: "मूल्यांकन", d_en: "Measured accuracy", d_hi: "मापी गई सटीकता" },
+  { href: "/security", en: "Security", hi: "सुरक्षा", d_en: "Threat model and OWASP LLM mapping", d_hi: "ख़तरे का मॉडल और OWASP LLM मानचित्रण" },
 ];
 
 export function Header() {
