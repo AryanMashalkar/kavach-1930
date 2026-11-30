@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "tsx scripts/check-quotes.ts",
+    "test": "tsx scripts/check-quotes.ts && tsx scripts/check-sprint3.ts",
     "eval": "tsx scripts/eval.ts",
     "smoke": "tsx --env-file=.env.local scripts/live-smoke.ts"
   },

@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import { recordCheck } from "@/lib/impact";
+import { saveSuspects } from "@/lib/suspects-store";
 import type { AgentId, AnalysisResult, StreamEvent } from "@/lib/types";
 
 export interface StepState {
@@ -10,7 +11,7 @@ export interface StepState {
   summary?: string;
 }
 export type Steps = Record<AgentId, StepState>;
-export type Payload = { sampleId: string } | { text: string } | { file: File | Blob; fileName: string };
+export type Payload = ({ sampleId: string } | { text: string } | { file: File | Blob; fileName: string }) & { outLang?: string };
 
 const IDLE: Steps = {
   intake: { status: "pending" },
@@ -51,6 +52,7 @@ export function useAnalyze() {
     } else if (e.type === "result") {
       setResult(e.data);
       recordCheck(e.data.verdict);
+      saveSuspects(e.data);
       setPhase("done");
     } else if (e.type === "error") {
       setError(e.message);
@@ -75,6 +77,7 @@ export function useAnalyze() {
         if ("file" in payload) {
           const form = new FormData();
           form.append("file", payload.file, payload.fileName);
+          if (payload.outLang) form.append("outLang", payload.outLang);
           init = { method: "POST", body: form };
         } else {
           init = { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) };

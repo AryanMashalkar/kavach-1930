@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRecorder } from "@/hooks/useRecorder";
 import { useLang, type Key } from "@/lib/i18n";
 import { AUDIO_EXTS, IMAGE_EXTS, MAX_UPLOAD_BYTES } from "@/lib/types";
@@ -31,9 +31,11 @@ interface Props {
   busy: boolean;
   onFile: (file: File | Blob, fileName: string) => void;
   onText: (text: string) => void;
+  /** Text shared into the app (Android share target); opens the Paste tab pre-filled. */
+  initialText?: string;
 }
 
-export function InputPanel({ busy, onFile, onText }: Props) {
+export function InputPanel({ busy, onFile, onText, initialText }: Props) {
   const { t } = useLang();
   const [tab, setTab] = useState<Tab>("upload");
   const [text, setText] = useState("");
@@ -41,6 +43,13 @@ export function InputPanel({ busy, onFile, onText }: Props) {
   const [pasteError, setPasteError] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (initialText) {
+      setText(initialText);
+      setTab("paste");
+    }
+  }, [initialText]);
 
   const handleFiles = useCallback(
     (files: FileList | null) => {

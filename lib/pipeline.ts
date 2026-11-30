@@ -1,4 +1,5 @@
 import { getFact, getPattern, playbook } from "./data";
+import { isLocalOutLang } from "./types";
 import { extractSuspects, maskPii } from "./pii";
 import { verifyQuotes } from "./quotes";
 import type { Provider } from "./providers/types";
@@ -131,6 +132,8 @@ export async function runPipeline(
     suspects: guarded.suspects,
     pii_masked: guarded.piiCount,
     playbook_version: `${playbook.version} (${playbook.updated})`,
+    output_lang: input.outLang ?? "en",
+    local: localOutput(input.outLang, sections),
   };
 }
 
@@ -176,5 +179,16 @@ function buildGuarded(
     complaint,
     suspects,
     piiCount,
+  };
+}
+
+/** Live-mode explanation in a non-EN/HI language, PII-masked. Absent in demo mode or when the model omitted it. */
+function localOutput(outLang: string | undefined, s: FullOut): AnalysisResult["local"] {
+  if (!isLocalOutLang(outLang) || !s.summary_local) return undefined;
+  const m = (x: string) => maskPii(x ?? "").text;
+  return {
+    lang: outLang!,
+    summary: m(s.summary_local),
+    actions: (s.actions_local ?? []).filter((a) => a && a.title).map((a) => ({ title: m(a.title), detail: m(a.detail) })),
   };
 }

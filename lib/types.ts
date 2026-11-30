@@ -92,6 +92,9 @@ export interface FullOut {
   evidence: Evidence[];
   actions: ActionItem[];
   complaint: { en: ComplaintDraft; hi: ComplaintDraft } | null;
+  /** Only present when an output language other than EN/HI was requested from the live model. */
+  summary_local?: string;
+  actions_local?: { title: string; detail: string }[];
 }
 /** Sections of the single result, revealed in this order as they are parsed. */
 export type SectionId = "pattern" | "verifier" | "scorer" | "action";
@@ -123,6 +126,10 @@ export interface AnalysisResult {
   suspects: Suspects;
   pii_masked: number;
   playbook_version: string;
+  /** Requested output language code (en, hi, mr, ta, te, bn). */
+  output_lang?: string;
+  /** Live-mode explanation in a language other than EN/HI. */
+  local?: { lang: string; summary: string; actions: { title: string; detail: string }[] };
 }
 
 export type StreamEvent =
@@ -134,8 +141,20 @@ export type StreamEvent =
   | { type: "error"; code: "demo_only" | "ai_unavailable" | "invalid_input"; message: string };
 
 export type PipelineInput =
-  | { kind: "text"; text: string; sampleId?: string }
-  | { kind: "audio" | "image"; mimeType: string; data: Buffer; fileName: string };
+  | { kind: "text"; text: string; sampleId?: string; outLang?: string }
+  | { kind: "audio" | "image"; mimeType: string; data: Buffer; fileName: string; outLang?: string };
+
+/** Analysis-output languages. EN and HI are always in the result; the rest need the live model. */
+export const OUT_LANGS = [
+  { code: "en", name: "English", native: "English" },
+  { code: "hi", name: "Hindi", native: "हिन्दी" },
+  { code: "mr", name: "Marathi", native: "मराठी" },
+  { code: "ta", name: "Tamil", native: "தமிழ்" },
+  { code: "te", name: "Telugu", native: "తెలుగు" },
+  { code: "bn", name: "Bengali", native: "বাংলা" },
+] as const;
+export const outLangName = (code: string | undefined) => OUT_LANGS.find((l) => l.code === code)?.name;
+export const isLocalOutLang = (code: string | undefined) => !!code && code !== "en" && code !== "hi" && OUT_LANGS.some((l) => l.code === code);
 
 export const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
 export const MAX_GUARD_CHUNK_BYTES = 6 * 1024 * 1024;

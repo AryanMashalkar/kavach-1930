@@ -12,7 +12,7 @@ const DEMO_ONLY_MESSAGE =
 export async function analyze(input: PipelineInput, emit: (e: StreamEvent) => void): Promise<void> {
   const sample =
     input.kind === "text" ? (findSampleById(input.sampleId) ?? findSampleByText(input.text)) : undefined;
-  const sampleInput: PipelineInput | undefined = sample ? { kind: "text", text: sample.intake.transcript } : undefined;
+  const sampleInput: PipelineInput | undefined = sample ? { kind: "text", text: sample.intake.transcript, outLang: input.outLang } : undefined;
 
   const runDemo = async () => {
     const result = await runPipeline(sampleInput!, createDemoProvider(sample!), emit, sample!.id);
@@ -30,7 +30,7 @@ export async function analyze(input: PipelineInput, emit: (e: StreamEvent) => vo
     }
 
     try {
-      const result = await runPipeline(sampleInput ?? input, createGeminiProvider(), emit, sample?.id ?? null);
+      const result = await runPipeline(sampleInput ?? input, createGeminiProvider(input.outLang), emit, sample?.id ?? null);
       emit({ type: "result", data: result });
     } catch (liveError) {
       console.error("[analyze] live pipeline failed:", (liveError as Error).message);

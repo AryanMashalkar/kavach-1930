@@ -1,6 +1,8 @@
 import { analyze } from "@/lib/analyze-service";
 import { validateUpload } from "@/lib/upload";
-import { MAX_UPLOAD_BYTES, type PipelineInput, type StreamEvent } from "@/lib/types";
+import { MAX_UPLOAD_BYTES, OUT_LANGS, type PipelineInput, type StreamEvent } from "@/lib/types";
+
+const cleanLang = (v: unknown) => (typeof v === "string" && OUT_LANGS.some((l) => l.code === v) ? v : undefined);
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -30,18 +32,18 @@ async function parseInput(req: Request): Promise<PipelineInput | Response> {
     const head = new Uint8Array(await file.slice(0, 512).arrayBuffer());
     const check = validateUpload({ name: file.name, type: file.type, size: file.size }, head);
     if (!check.ok) return bad(check.message!, check.status as 400 | 413 | 415);
-    return { kind: check.kind!, mimeType: check.mimeType!, data: Buffer.from(await file.arrayBuffer()), fileName: file.name };
+    return { kind: check.kind!, mimeType: check.mimeType!, data: Buffer.from(await file.arrayBuffer()), fileName: file.name, outLang: cleanLang(form.get("outLang")) };
   }
 
   if (!contentType.includes("application/json")) {
     return bad("Unsupported request. Send JSON with text or a sample id, or a multipart upload with an audio file or screenshot.", 415);
   }
-  const body = (await req.json().catch(() => null)) as { text?: unknown; sampleId?: unknown } | null;
+  const body = (await req.json().catch(() => null)) as { text?: unknown; sampleId?: unknown; outLang?: unknown } | null;
   const text = typeof body?.text === "string" ? body.text : "";
   const sampleId = typeof body?.sampleId === "string" ? body.sampleId : undefined;
   if (!text.trim() && !sampleId) return bad("Paste some text or choose a sample first.");
   if (text.length > 20_000) return bad("That text is too long. Please paste up to 20,000 characters.", 413);
-  return { kind: "text", text, sampleId };
+  return { kind: "text", text, sampleId, outLang: cleanLang(body?.outLang) };
 }
 
 export async function POST(req: Request) {

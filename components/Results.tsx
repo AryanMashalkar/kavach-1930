@@ -11,6 +11,7 @@ import { FactsPanel } from "./FactsPanel";
 import { FlagsList } from "./FlagsList";
 import { TranscriptView } from "./TranscriptView";
 import { VerdictCard } from "./VerdictCard";
+import { LocalOutputCard } from "./LocalOutputCard";
 
 export function Results({ r }: { r: AnalysisResult }) {
   const [active, setActive] = useState<number | null>(null);
@@ -31,6 +32,7 @@ export function Results({ r }: { r: AnalysisResult }) {
     <div className="space-y-4" data-testid="results" data-sample={r.sample_id ?? ""}>
       <div className="no-print space-y-4">
         <VerdictCard r={r} />
+        <LocalOutputCard r={r} />
         {risky && (
           <FamilyShield
             info={{ verdict: r.verdict, score: r.score, summary_en: r.summary_en, summary_hi: r.summary_hi, suspects: r.suspects }}

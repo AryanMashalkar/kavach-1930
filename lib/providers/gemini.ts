@@ -2,7 +2,7 @@ import { Type, type Schema } from "@google/genai";
 import { LIVE_STEP_TIMEOUT_MS, LIVE_TOTAL_BUDGET_MS, modelChain } from "../config";
 import { factBase, playbook } from "../data";
 import { completedMembers } from "../stream-json";
-import type { FullOut, IntakeOut, PipelineInput, SectionId } from "../types";
+import { isLocalOutLang, outLangName, type FullOut, type IntakeOut, type PipelineInput, type SectionId } from "../types";
 import { attemptTimeout, createClient, requestConfig, runChain } from "./gemini-core";
 import type { Provider, SectionHandler } from "./types";
 
@@ -28,7 +28,7 @@ const INTAKE_SCHEMA: Schema = {
  * sections, so the stream can reveal Pattern, Claim-Verifier, Risk Scorer and Action as each one completes.
  */
 const FULL_ORDER = ["pattern_ids", "claims", "score", "confidence", "summary_en", "summary_hi", "evidence", "actions", "complaint"];
-const FULL_SCHEMA: Schema = {
+const BASE_SCHEMA: Schema = {
   type: Type.OBJECT,
   properties: {
     pattern_ids: strArray,
@@ -91,11 +91,35 @@ const ANALYZE_SYSTEM = `You are the whole Kavach analysis team in one pass. Fill
 PLAYBOOK: ${playbookText}
 FACTS: ${factsText}`;
 
-const INTAKE_SYSTEM = "You are the Intake agent. Return the transcript and its language.";
+/** Extra instruction + schema members when the user asked for an output language beyond EN/HI. */
+const LOCAL_SYSTEM = (language: string) => `
+7. OUTPUT LANGUAGE: the reader wants ${language}. After "complaint", also fill summary_local (the same summary as summary_en, written naturally in ${language}, at most 45 words) and actions_local (the same actions in the same order, title and detail in ${language}). Keep quotes in evidence verbatim in the original transcript language. Keep EN and HI fields as specified.`;
 
-export function createGeminiProvider(): Provider {
+function withLocal(base: Schema): Schema {
+  const order = [...(base.propertyOrdering ?? []), "summary_local", "actions_local"];
+  return {
+    ...base,
+    properties: {
+      ...base.properties,
+      summary_local: str,
+      actions_local: {
+        type: Type.ARRAY,
+        items: { type: Type.OBJECT, properties: { title: str, detail: str }, required: ["title", "detail"], propertyOrdering: ["title", "detail"] },
+      },
+    },
+    required: [...(base.required ?? []), "summary_local", "actions_local"],
+    propertyOrdering: order,
+  };
+}
+
+const INTAKE_SYSTEM ="You are the Intake agent. Return the transcript and its language.";
+
+export function createGeminiProvider(outLang?: string): Provider {
   const ai = createClient();
   const deadline = Date.now() + LIVE_TOTAL_BUDGET_MS;
+  const local = isLocalOutLang(outLang) ? outLangName(outLang)! : null;
+  const system = local ? ANALYZE_SYSTEM + LOCAL_SYSTEM(local) : ANALYZE_SYSTEM;
+  const schema = local ? withLocal(BASE_SCHEMA) : BASE_SCHEMA;
 
   async function runStream(model: string, ms: number, transcript: string, onSection: SectionHandler, reported: Set<SectionId>): Promise<FullOut> {
     const controller = new AbortController();
@@ -104,7 +128,7 @@ export function createGeminiProvider(): Provider {
       const stream = await ai.models.generateContentStream({
         model,
         contents: [{ role: "user", parts: [{ text: `TRANSCRIPT:\n${transcript}` }] }],
-        config: requestConfig({ ai, model, label: "Analysis", system: ANALYZE_SYSTEM, parts: [], schema: FULL_SCHEMA, timeoutMs: ms }, controller.signal),
+        config: requestConfig({ ai, model, label: "Analysis", system: system, parts: [], schema: schema, timeoutMs: ms }, controller.signal),
       });
       let text = "";
       for await (const chunk of stream) {
