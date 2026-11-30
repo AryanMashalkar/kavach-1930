@@ -92,11 +92,6 @@ export function useGuard() {
     stopToneRef.current = startAlarmTone();
   }, []);
 
-  const dismissAlarm = useCallback(() => {
-    stopTone();
-    setAlarm(false);
-  }, [stopTone]);
-
   const applyResponse = useCallback(
     (r: GuardResponse) => {
       setData(r);
@@ -119,6 +114,14 @@ export function useGuard() {
     releaseMic();
     setMode((m) => (m === "sim" || m === "mic" ? "ended" : m));
   }, [releaseMic]);
+
+  // Dismissing the alarm (close, Escape, "I hung up") also ends the call guard,
+  // so no further chunks are analysed after the user has acted.
+  const dismissAlarm = useCallback(() => {
+    stop();
+    stopTone();
+    setAlarm(false);
+  }, [stop, stopTone]);
 
   const reset = useCallback(() => {
     stop();
