@@ -1,9 +1,9 @@
 import { Type, type Schema } from "@google/genai";
-import { LIVE_STEP_TIMEOUT_MS, LIVE_TOTAL_BUDGET_MS, modelChain } from "../config";
+import { HEDGE_MS, LIVE_STEP_TIMEOUT_MS, LIVE_TOTAL_BUDGET_MS, modelChain } from "../config";
 import { factBase, playbook } from "../data";
 import { completedMembers } from "../stream-json";
 import { isLocalOutLang, outLangName, type FullOut, type IntakeOut, type PipelineInput, type SectionId } from "../types";
-import { attemptTimeout, createClient, requestConfig, runChain } from "./gemini-core";
+import { createClient, requestConfig, runHedged, type Attempt } from "./gemini-core";
 import type { Provider, SectionHandler } from "./types";
 
 const str = { type: Type.STRING } as const;
@@ -121,21 +121,25 @@ export function createGeminiProvider(outLang?: string): Provider {
   const system = local ? ANALYZE_SYSTEM + LOCAL_SYSTEM(local) : ANALYZE_SYSTEM;
   const schema = local ? withLocal(BASE_SCHEMA) : BASE_SCHEMA;
 
-  async function runStream(model: string, ms: number, transcript: string, onSection: SectionHandler, reported: Set<SectionId>): Promise<FullOut> {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(new Error("Analysis timed out")), ms);
+  /** The first model to complete a section owns the progress stream, so hedged models never interleave sections. */
+  let owner: string | null = null;
+
+  async function runStream(a: Attempt, transcript: string, onSection: SectionHandler, reported: Set<SectionId>): Promise<FullOut> {
+    const model = a.model;
     try {
       const stream = await ai.models.generateContentStream({
         model,
         contents: [{ role: "user", parts: [{ text: `TRANSCRIPT:\n${transcript}` }] }],
-        config: requestConfig({ ai, model, label: "Analysis", system: system, parts: [], schema: schema, timeoutMs: ms }, controller.signal),
+        config: requestConfig({ ai, model, label: "Analysis", system: system, parts: [], schema: schema, timeoutMs: 0 }, a.signal),
       });
       let text = "";
       for await (const chunk of stream) {
+        a.progress();
         text += chunk.text ?? "";
         const members = completedMembers(text) as Partial<FullOut>;
         for (const { section, key } of SECTION_DONE) {
-          if (key in members && !reported.has(section)) {
+          if (key in members && !reported.has(section) && (owner === null || owner === model)) {
+            owner = model;
             reported.add(section);
             onSection(section, members);
           }
@@ -145,10 +149,9 @@ export function createGeminiProvider(outLang?: string): Provider {
       if (!full || typeof full !== "object") throw new Error("Analysis: malformed response");
       return full;
     } catch (e) {
-      if (controller.signal.aborted) throw new Error("Analysis timed out");
+      if (owner === model) owner = null;
+      if (a.signal.aborted) throw new Error("Analysis timed out");
       throw e;
-    } finally {
-      clearTimeout(timer);
     }
   }
 
@@ -162,37 +165,34 @@ export function createGeminiProvider(outLang?: string): Provider {
         input.kind === "audio"
           ? "Transcribe this call recording verbatim in its original language (Hindi in Devanagari, Hinglish as spoken). One line per speaker turn in the form '[mm:ss] Speaker: text', using labels Caller and Victim."
           : "Extract all text visible in this screenshot of a chat, SMS or notice, verbatim, one message per line as 'Sender: text'. Keep the original language.";
-      const chain = modelChain();
-      const { value } = await runChain(
-        chain,
+      const { value } = await runHedged(
+        modelChain(),
         deadline,
         "Intake",
         async (a) => {
           const model = a.model;
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), attemptTimeout(a, LIVE_STEP_TIMEOUT_MS));
           try {
             const res = await ai.models.generateContent({
               model,
               contents: [{ role: "user", parts: [media, { text: instruction }] }],
-              config: requestConfig({ ai, model, label: "Intake", system: INTAKE_SYSTEM, parts: [], schema: INTAKE_SCHEMA, timeoutMs: 0 }, controller.signal),
+              config: requestConfig({ ai, model, label: "Intake", system: INTAKE_SYSTEM, parts: [], schema: INTAKE_SCHEMA, timeoutMs: 0 }, a.signal),
             });
             if (!res.text) throw new Error("Intake: empty response");
             return JSON.parse(res.text) as IntakeOut;
           } catch (e) {
-            if (controller.signal.aborted) throw new Error("Intake timed out");
+            if (a.signal.aborted) throw new Error("Intake timed out");
             throw e;
-          } finally {
-            clearTimeout(timer);
           }
         },
+        { hedgeMs: HEDGE_MS, capMs: LIVE_STEP_TIMEOUT_MS },
       );
       return value;
     },
 
     async analyze(transcript, onSection) {
       const reported = new Set<SectionId>();
-      const { value } = await runChain(modelChain(), deadline, "Analysis", (a) => runStream(a.model, attemptTimeout(a, LIVE_STEP_TIMEOUT_MS), transcript, onSection, reported));
+      owner = null;
+      const { value } = await runHedged(modelChain(), deadline, "Analysis", (a) => runStream(a, transcript, onSection, reported), { hedgeMs: HEDGE_MS, capMs: LIVE_STEP_TIMEOUT_MS });
       return value;
     },
   };

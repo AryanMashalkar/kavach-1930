@@ -45,38 +45,99 @@ export function orderByHealth(chain: string[]): string[] {
 
 export interface Attempt {
   model: string;
-  /** True for the last model in the chain: it may use all of the remaining budget. */
-  isLast: boolean;
+  /** Aborted when this attempt times out, loses the race, or the total budget ends. Pass it to the model call. */
+  signal: AbortSignal;
   remainingMs: number;
+  /** Call on the first streamed token: it cancels the pending hedge, because this model is clearly alive. */
+  progress: () => void;
 }
 
-/** Per-attempt timeout: capped for early models so a hung one cannot eat the whole budget. */
-export const attemptTimeout = (a: Attempt, cap: number) => Math.max(1000, a.isLast ? a.remainingMs : Math.min(cap, a.remainingMs));
+export interface HedgeOptions {
+  /** Start the next model in parallel when no first token or response arrives within this time. */
+  hedgeMs: number;
+  /** Per-attempt cap (the last model in the chain may use the whole remaining budget). */
+  capMs: number;
+}
 
 /**
- * Tries each model in turn until `attempt` resolves. A 429/503 gets one short retry on the same model;
- * a timeout or any other error moves straight to the next model. The deadline bounds the whole chain.
+ * Hedged race. The primary model starts immediately. If it has produced nothing after `hedgeMs`, or fails,
+ * the next model in the chain starts in parallel; the first attempt that resolves (attempts only resolve with a
+ * parsed, structured result) wins and every other attempt is aborted. The deadline bounds the whole race.
  */
-export async function runChain<T>(chain: string[], deadline: number, label: string, attempt: (a: Attempt) => Promise<T>): Promise<{ value: T; model: string }> {
+export function runHedged<T>(
+  chain: string[],
+  deadline: number,
+  label: string,
+  attempt: (a: Attempt) => Promise<T>,
+  opts: HedgeOptions,
+): Promise<{ value: T; model: string }> {
   const ordered = orderByHealth(chain);
-  let lastError: unknown;
-  for (let i = 0; i < ordered.length; i++) {
-    for (let tryNo = 0; tryNo < 2; tryNo++) {
+  return new Promise((resolve, reject) => {
+    const controllers = new Set<AbortController>();
+    const timers = new Set<ReturnType<typeof setTimeout>>();
+    let next = 0;
+    let pending = 0;
+    let settled = false;
+    let lastError: unknown;
+    let hedgeTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const finish = (fn: () => void) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(hedgeTimer);
+      timers.forEach(clearTimeout);
+      controllers.forEach((c) => c.abort());
+      fn();
+    };
+
+    const armHedge = () => {
+      clearTimeout(hedgeTimer);
+      if (next < ordered.length) hedgeTimer = setTimeout(launch, opts.hedgeMs);
+    };
+
+    function launch() {
+      if (settled || next >= ordered.length) return;
       const remainingMs = deadline - Date.now();
-      if (remainingMs < 1000) throw new Error(`${label}: live time budget exhausted`);
-      try {
-        const value = await attempt({ model: ordered[i], isLast: i === ordered.length - 1, remainingMs });
-        markHealthy(ordered[i]);
-        return { value, model: ordered[i] };
-      } catch (e) {
-        lastError = e;
-        const msg = String((e as Error)?.message ?? e);
-        const timedOut = /timed out|abort/i.test(msg);
-        if (isTransient(e) || timedOut) markUnhealthy(ordered[i]);
-        if (timedOut || !isTransient(e) || tryNo === 1) break;
-        await sleep(800);
+      if (remainingMs < 500) {
+        if (pending === 0) finish(() => reject(new Error(`${label}: live time budget exhausted`)));
+        return;
       }
+      const model = ordered[next];
+      const isLast = next === ordered.length - 1;
+      next++;
+      pending++;
+      const controller = new AbortController();
+      controllers.add(controller);
+      const ms = Math.max(500, isLast ? remainingMs : Math.min(opts.capMs, remainingMs));
+      const timer = setTimeout(() => controller.abort(new Error(`${label} timed out`)), ms);
+      timers.add(timer);
+      armHedge();
+      let result: Promise<T>;
+      try {
+        result = attempt({ model, signal: controller.signal, remainingMs: ms, progress: () => clearTimeout(hedgeTimer) });
+      } catch (e) {
+        result = Promise.reject(e);
+      }
+      result.then(
+        (value) => {
+          markHealthy(model);
+          finish(() => resolve({ value, model }));
+        },
+        (e) => {
+          clearTimeout(timer);
+          if (settled) return;
+          pending--;
+          lastError = e;
+          const msg = String((e as Error)?.message ?? e);
+          if (isTransient(e) || /timed out|abort/i.test(msg)) markUnhealthy(model);
+          if (next < ordered.length) launch();
+          else if (pending === 0) finish(() => reject(lastError instanceof Error ? lastError : new Error(`${label} failed`)));
+        },
+      );
     }
-  }
-  throw lastError instanceof Error ? lastError : new Error(`${label} failed`);
+
+    const budgetTimer = setTimeout(() => finish(() => reject(lastError instanceof Error ? lastError : new Error(`${label}: live time budget exhausted`))), Math.max(0, deadline - Date.now()));
+    timers.add(budgetTimer);
+    launch();
+  });
 }

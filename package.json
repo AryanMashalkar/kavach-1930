@@ -6,9 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "tsx scripts/check-quotes.ts && tsx scripts/check-sprint3.ts && tsx scripts/check-sprint3-data.ts",
+    "test": "tsx scripts/check-hedge.ts && tsx scripts/check-quotes.ts && tsx scripts/check-sprint3.ts && tsx scripts/check-sprint3-data.ts",
     "eval": "tsx scripts/eval.ts",
-    "smoke": "tsx --env-file=.env.local scripts/live-smoke.ts"
+    "smoke": "tsx --env-file=.env.local scripts/live-smoke.ts",
+    "smoke:timing": "tsx --env-file=.env.local scripts/live-smoke.ts --timing"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.0",

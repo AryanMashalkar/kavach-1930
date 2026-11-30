@@ -1,7 +1,7 @@
 import { Type, type Schema } from "@google/genai";
-import { GUARD_STEP_TIMEOUT_MS, GUARD_TOTAL_BUDGET_MS, guardModelChain } from "../config";
+import { HEDGE_MS, GUARD_STEP_TIMEOUT_MS, GUARD_TOTAL_BUDGET_MS, guardModelChain } from "../config";
 import { playbook } from "../data";
-import { attemptTimeout, createClient, requestConfig, runChain } from "./gemini-core";
+import { createClient, requestConfig, runHedged } from "./gemini-core";
 
 const str = { type: Type.STRING } as const;
 
@@ -50,24 +50,26 @@ export async function analyzeChunkLive(prior: string, audio?: { mimeType: string
   if (audio) parts.push({ inlineData: { mimeType: audio.mimeType, data: audio.data.toString("base64") } });
   parts.push({ text: `PRIOR TRANSCRIPT:\n${prior || "(call just started)"}` });
 
-  const { value } = await runChain(guardModelChain(), deadline, "Guard", async (a) => {
-    const model = a.model;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), attemptTimeout(a, GUARD_STEP_TIMEOUT_MS));
-    try {
-      const res = await ai.models.generateContent({
-        model,
-        contents: [{ role: "user", parts }],
-        config: requestConfig({ ai, model, label: "Guard", system: SYSTEM, parts, schema: GUARD_SCHEMA, timeoutMs: 0, maxOutputTokens: 1200 }, controller.signal),
-      });
-      if (!res.text) throw new Error("Guard: empty response");
-      return { out: JSON.parse(res.text) as GuardModelOutput, model };
-    } catch (e) {
-      if (controller.signal.aborted) throw new Error("Guard call timed out");
-      throw e;
-    } finally {
-      clearTimeout(timer);
-    }
-  });
+  const { value } = await runHedged(
+    guardModelChain(),
+    deadline,
+    "Guard",
+    async (a) => {
+      const model = a.model;
+      try {
+        const res = await ai.models.generateContent({
+          model,
+          contents: [{ role: "user", parts }],
+          config: requestConfig({ ai, model, label: "Guard", system: SYSTEM, parts, schema: GUARD_SCHEMA, timeoutMs: 0, maxOutputTokens: 1200 }, a.signal),
+        });
+        if (!res.text) throw new Error("Guard: empty response");
+        return { out: JSON.parse(res.text) as GuardModelOutput, model };
+      } catch (e) {
+        if (a.signal.aborted) throw new Error("Guard call timed out");
+        throw e;
+      }
+    },
+    { hedgeMs: HEDGE_MS, capMs: GUARD_STEP_TIMEOUT_MS },
+  );
   return value;
 }
