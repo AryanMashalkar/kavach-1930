@@ -9,13 +9,14 @@ import { EVAL_CASES } from "../data/eval-cases";
 import { classifyOffline } from "../lib/offline-classifier";
 
 const live = process.argv.includes("--live");
-const OUT = resolve(process.cwd(), "data/eval-results.json");
+const OUT = resolve(process.cwd(), process.env.EVAL_OUT || "data/eval-results.json");
 
 interface CaseOutcome {
   id: string;
   title: string;
   label: "scam" | "benign";
   expected_type: string;
+  basis: string;
   verdict: string | null;
   score: number | null;
   predicted_pattern: string | null;
@@ -29,7 +30,7 @@ interface CaseOutcome {
 
 async function runOne(c: (typeof EVAL_CASES)[number]): Promise<CaseOutcome> {
   const t0 = Date.now();
-  const base = { id: c.id, title: c.title, label: c.label, expected_type: c.type };
+  const base = { id: c.id, title: c.title, label: c.label, expected_type: c.type, basis: c.basis };
   try {
     let verdict: string, score: number, pattern: string | null, evidence: string[];
     if (live) {

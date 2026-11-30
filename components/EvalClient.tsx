@@ -31,9 +31,39 @@ interface Results {
 
 const pct = (n: number | null) => (n === null ? "n/a" : `${(n * 100).toFixed(1)}%`);
 
-export function EvalClient({ results, texts }: { results: Results; texts: Record<string, string> }) {
+export interface CaseMeta {
+  id: string;
+  title: string;
+  label: "scam" | "benign";
+  type: string;
+  basis: string;
+  text: string;
+}
+type Filter = "all" | "scam" | "benign" | "wrong";
+
+/** Turns the first URL inside a basis string into a link. */
+function Basis({ text }: { text: string }) {
+  const m = /(https?:\/\/[^\s,)]+)/.exec(text);
+  if (!m) return <>{text}</>;
+  const [before, after] = [text.slice(0, m.index), text.slice(m.index + m[0].length)];
+  return (
+    <>
+      {before}
+      <a href={m[1]} target="_blank" rel="noopener noreferrer" className="break-all font-bold text-accent-text underline">{m[1]}</a>
+      {after}
+    </>
+  );
+}
+
+export function EvalClient({ results, meta }: { results: Results; meta: CaseMeta[] }) {
   const L = useL();
   const [open, setOpen] = useState<string | null>(null);
+  const [filter, setFilter] = useState<Filter>("all");
+  const byId = new Map(results.cases.map((r) => [r.id, r]));
+  const rows = meta.map((mc) => ({ mc, r: byId.get(mc.id) ?? null }));
+  const pending = rows.filter((x) => !x.r).length;
+  const shown = rows.filter(({ mc, r }) => filter === "all" || (filter === "wrong" ? r !== null && r.correct !== true : mc.label === filter));
+  const counts = { all: rows.length, scam: rows.filter((x) => x.mc.label === "scam").length, benign: rows.filter((x) => x.mc.label === "benign").length, wrong: rows.filter((x) => x.r && x.r.correct !== true).length };
   const { metrics: m, confusion: c } = results;
   const offline = results.mode === "offline";
   const cards: [string, string, string][] = [
@@ -102,7 +132,19 @@ export function EvalClient({ results, texts }: { results: Results; texts: Record
       </section>
 
       <section className="mt-8" aria-labelledby="cases-h">
-        <h2 id="cases-h" className="text-xl font-extrabold">{L("Per-case results", "केस-वार परिणाम")} ({results.cases.length})</h2>
+        <h2 id="cases-h" className="text-xl font-extrabold">{L("Per-case results", "केस-वार परिणाम")} ({shown.length})</h2>
+        {pending > 0 && (
+          <p data-testid="eval-pending" className="mt-1 rounded-lg bg-warn-soft px-3 py-2 text-sm text-warn">
+            {L(`The case set now has ${meta.length} cases. The results above cover ${results.cases.length} of them; ${pending} newer cases are listed below as not yet run. Re-run npm run eval (add -- --live with a key) to score them.`, `केस सेट अब ${meta.length} केस का है। ऊपर के परिणाम इनमें से ${results.cases.length} को कवर करते हैं; ${pending} नए केस नीचे "अभी चलाए नहीं गए" दिखते हैं। स्कोर करने के लिए npm run eval दोबारा चलाएँ (कुंजी हो तो -- --live जोड़ें)।`)}
+          </p>
+        )}
+        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={L("Filter cases", "केस फ़िल्टर")}>
+          {(["all", "scam", "benign", "wrong"] as Filter[]).map((f) => (
+            <button key={f} type="button" data-testid={`eval-filter-${f}`} aria-pressed={filter === f} onClick={() => setFilter(f)} className={`inline-flex min-h-10 items-center rounded-full border px-3.5 text-sm font-bold ${filter === f ? "border-accent bg-accent text-accent-ink" : "border-line hover:border-accent"}`}>
+              {f === "all" ? L("All", "सभी") : f === "scam" ? L("Scams", "ठगी") : f === "benign" ? L("Benign", "सुरक्षित") : L("Wrong or error", "गलत या त्रुटि")} ({counts[f]})
+            </button>
+          ))}
+        </div>
         <div className="card mt-3 overflow-x-auto" role="region" aria-label={L("Per-case results table", "केस-वार तालिका")} tabIndex={0}>
           <table className="w-full min-w-[640px] border-collapse text-left text-sm" data-testid="eval-table">
             <thead>
@@ -116,28 +158,33 @@ export function EvalClient({ results, texts }: { results: Results; texts: Record
               </tr>
             </thead>
             <tbody>
-              {results.cases.map((r) => (
-                <tr key={r.id} className="border-b border-line align-top last:border-0" data-testid="eval-row">
+              {shown.map(({ mc, r }) => (
+                <tr key={mc.id} className="border-b border-line align-top last:border-0" data-testid="eval-row">
                   <td className="p-3">
-                    <button type="button" aria-expanded={open === r.id} onClick={() => setOpen(open === r.id ? null : r.id)} className="tap text-left font-bold underline decoration-dotted">
-                      {r.title}
+                    <button type="button" aria-expanded={open === mc.id} onClick={() => setOpen(open === mc.id ? null : mc.id)} className="tap text-left font-bold underline decoration-dotted">
+                      {mc.title}
                     </button>
-                    {open === r.id && (
+                    {open === mc.id && (
                       <div className="mt-2 space-y-2 rounded-lg bg-surface-2 p-3 text-xs">
-                        <p className="whitespace-pre-wrap">{texts[r.id]}</p>
-                        {r.evidence.length > 0 && <p><strong>{L("Evidence quotes:", "प्रमाण उद्धरण:")}</strong> {r.evidence.map((q) => `"${q}"`).join(", ")}</p>}
-                        {r.error && <p className="text-scam">{r.error}</p>}
+                        <p className="whitespace-pre-wrap">{mc.text}</p>
+                        <p data-testid="eval-basis"><strong>{L("Basis:", "आधार:")}</strong> <Basis text={mc.basis} /></p>
+                        {r && r.evidence.length > 0 && <p><strong>{L("Evidence quotes:", "प्रमाण उद्धरण:")}</strong> {r.evidence.map((q) => `"${q}"`).join(", ")}</p>}
+                        {r?.error && <p className="text-scam">{r.error}</p>}
                       </div>
                     )}
                   </td>
-                  <td className="p-3">{r.label === "scam" ? `${L("scam", "ठगी")}: ${r.expected_type}` : L("benign", "सुरक्षित")}</td>
-                  <td className="p-3 font-bold">{r.verdict ?? "ERROR"}</td>
-                  <td className="num p-3">{r.score ?? "-"}</td>
-                  <td className="p-3">{r.label === "scam" ? (r.predicted_pattern ?? "-") : "-"}</td>
+                  <td className="p-3">{mc.label === "scam" ? `${L("scam", "ठगी")}: ${mc.type}` : L("benign", "सुरक्षित")}</td>
+                  <td className="p-3 font-bold">{r ? (r.verdict ?? "ERROR") : "-"}</td>
+                  <td className="num p-3">{r?.score ?? "-"}</td>
+                  <td className="p-3">{mc.label === "scam" && r ? (r.predicted_pattern ?? "-") : "-"}</td>
                   <td className="p-3">
-                    <span className={`rounded-full px-2 py-0.5 text-xs font-extrabold ${r.correct === null ? "bg-warn-soft text-warn" : r.correct ? "bg-safe-soft text-safe" : "bg-scam-soft text-scam"}`}>
-                      {r.correct === null ? "ERROR" : r.correct ? L("correct", "सही") : L("wrong", "गलत")}
-                    </span>
+                    {r ? (
+                      <span className={`rounded-full px-2 py-0.5 text-xs font-extrabold ${r.correct === null ? "bg-warn-soft text-warn" : r.correct ? "bg-safe-soft text-safe" : "bg-scam-soft text-scam"}`}>
+                        {r.correct === null ? "ERROR" : r.correct ? L("correct", "सही") : L("wrong", "गलत")}
+                      </span>
+                    ) : (
+                      <span className="rounded-full bg-surface-2 px-2 py-0.5 text-xs font-bold text-muted">{L("not yet run", "अभी चला नहीं")}</span>
+                    )}
                   </td>
                 </tr>
               ))}
@@ -145,7 +192,7 @@ export function EvalClient({ results, texts }: { results: Results; texts: Record
           </table>
         </div>
         <p className="mt-3 text-sm text-muted">
-          {L("All transcripts are synthetic and fictional, written to cover the playbook scam types plus bank, delivery, family, clinic and utility messages that should not be flagged. Reproduce with npm run eval.", "सभी ट्रांसक्रिप्ट काल्पनिक हैं, प्लेबुक के ठगी प्रकारों और बैंक, डिलीवरी, परिवार, क्लिनिक व बिल संदेशों (जो फ़्लैग नहीं होने चाहिए) को कवर करते हैं। npm run eval से दोहराएँ।")}
+          {L("All transcripts are synthetic and fictional. The scam cases are original scripts modelled on scam patterns described in public advisories (I4C/MHA, RBI, DoT/TRAI, CERT-In, police); each case lists its basis, and says whether the source page was fetched or only confirmed through a search excerpt. The benign cases include hard negatives that look like scams on the surface (a genuine bank fraud-alert call, a delivery OTP, a police callback, family urgency). Reproduce with npm run eval.", "सभी ट्रांसक्रिप्ट काल्पनिक हैं। ठगी वाले केस सार्वजनिक एडवाइज़री (I4C/MHA, RBI, DoT/TRAI, CERT-In, पुलिस) में बताए पैटर्न पर आधारित मौलिक स्क्रिप्ट हैं; हर केस का आधार लिखा है और यह भी कि स्रोत पन्ना खोलकर पढ़ा गया या केवल खोज-अंश से पुष्टि हुई। सुरक्षित केसों में कठिन उदाहरण भी हैं जो ऊपर से ठगी जैसे दिखते हैं (असली बैंक फ़्रॉड-अलर्ट कॉल, डिलीवरी OTP, पुलिस कॉलबैक, परिवार की जल्दी)। npm run eval से दोहराएँ।")}
         </p>
       </section>
     </div>

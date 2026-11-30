@@ -31,6 +31,7 @@ More in [docs/screenshots](docs/screenshots): Live Guard, Rescue, Architecture, 
 - **Live Call Guard** (`/guard`): listens in short chunks during a call and sounds an alarm as risk rises.
 - **Golden-hour Rescue** (`/rescue`): if money was already sent, a time-boxed checklist for the first hour.
 - **Family Shield and read-aloud**: share a warning with relatives; explanations can be read out for non-readers.
+- **Kavach Decoy** (`/decoy`): an AI scam-baiting agent for WhatsApp/SMS scams. Paste the scammer's messages; "Kamla Devi ji", a polite, slow, confused 68-year-old from Indore, writes Hinglish replies that stall the scammer and make them reveal their UPI ID, number, link, app and officer ID. An "Intel extracted" panel collects these live, with a scammer-time-wasted counter and one-click add to the Lookup blocklist and a complaint draft. It never shares data, OTPs or money, and you copy and send each reply yourself. "Watch a demo" plays a scripted fictional scammer with no key.
 - **Suspect Lookup** (`/lookup`): paste a phone number, UPI ID or link and get a heuristic risk read with bilingual reasons, plus a match against a clearly labelled demo community blocklist and your own past analyses.
 - **Kavach Academy** (`/academy`): a safe scam simulator with six branching scenarios, coaching on every choice, a Scam-Proof Score, badges and a shareable certificate (unlocked after the first finished scenario). Progress stays on your device.
 - **Fraud-team Console** (`/console`): a triage view for bank and cyber-cell analysts over seeded fictional cases, with verdicts and verbatim evidence.
@@ -46,11 +47,11 @@ Intake, then one structured Gemini call (with a model fallback chain), then a qu
 
 ## Evaluation
 
-`npm run eval` scores 24 labeled, fictional transcripts (17 scams across 12 scam types, 7 benign bank, delivery, family, clinic and utility messages) and writes `data/eval-results.json`, rendered at `/eval` with a confusion matrix and a per-case table.
+`npm run eval` scores 60 labeled, fictional transcripts (40 scams across all 12 playbook types, 20 benign including hard negatives such as a genuine bank fraud-alert call, a delivery OTP, a police callback and family urgency) and writes `data/eval-results.json`, rendered at `/eval` with a confusion matrix, filters and a per-case table. Each case carries a `basis`: the public advisory type and URL it is modelled on (I4C/MHA via PIB, RBI consumer awareness, DoT/TRAI, CERT-In guidance, police advisories), plus whether the page was fetched or only confirmed through a search excerpt. The transcripts are original scripts, not copies of advisory text.
 
-Live run (mode: **live**, model `gemini-3.1-flash-lite`): 23 of the 24 cases were scored, and all 23 were classified correctly; 1 case timed out and is not counted. Treat this as early validation on a small, synthetic, in-distribution set of fictional cases, not a claim of real-world accuracy. Results are in `data/eval-results.json` and rendered at `/eval`.
+Earlier live run on the first 24 cases (mode: **live**, model `gemini-3.1-flash-lite`): 23 were scored, all 23 correct, 1 timed out. The committed results file may predate the 60-case set; `/eval` lists newer cases as "not yet run" until `npm run eval -- --live` is re-run with a key. Treat all of this as early validation on a small, synthetic set, not a claim of real-world accuracy.
 
-The offline baseline (`npm run eval` without `--live`) is a deterministic keyword-rules classifier whose rules and cases were written by the same author, so its perfect score only sanity-checks the harness. Run `npm run eval -- --live` with a key to reproduce the live run; it overwrites the results file. A larger held-out set is the next step.
+The offline baseline (`npm run eval` without `--live`) is a deterministic keyword-rules classifier written by the same author as the first 24 cases. On the 60-case set it scores 83.3% accuracy (recall 75.0%, no false positives; 10 of 40 scams missed), which is a useful reminder that keyword rules do not generalize; run it to reproduce. Both modes overwrite the results file (set `EVAL_OUT` to write elsewhere).
 
 ## Business model
 
@@ -77,6 +78,8 @@ npm run build && npm start     # production
 npm run test                   # quote verification, PII guard, fact base and samples through the pipeline, lookup heuristics, console triage, Academy scoring, Pulse data (3 scripts)
 npm run eval                   # offline eval; add -- --live for Gemini
 npm run smoke                  # one live Gemini pipeline run (needs a key)
+npm run smoke:timing           # 3 live checks with median and max latency
+npm run smoke:decoy            # live decoy turns (needs a key)
 ```
 
 Deploy: import the repo into Vercel, set `GEMINI_API_KEY` and `GEMINI_MODEL`, deploy.
