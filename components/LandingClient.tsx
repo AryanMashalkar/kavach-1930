@@ -10,7 +10,7 @@ import { ArrowIcon, LockIcon, MicIcon, ShieldIcon, UploadIcon, ClockIcon } from 
 const STATS = [
   { v: "Rs 22,845 crore", en: "lost to cyber fraud by Indians in 2024", hi: "2024 में भारतीयों ने साइबर ठगी में गँवाए", url: "https://inc42.com/buzz/indians-lost-inr-22845-cr-to-cyber-fraud-in-2024-govt", src: "Inc42" },
   { v: "+206%", en: "rise in losses over 2023 (Rs 7,465 crore)", hi: "2023 (Rs 7,465 करोड़) की तुलना में बढ़ोतरी", url: "https://scroll.in/latest/1084796/indians-lost-rs-22845-crore-to-cyber-fraud-in-2024-a-206-rise-from-previous-year-centre", src: "Scroll.in" },
-  { v: "36.37 lakh", en: "financial fraud incidents reported in 2024", hi: "2024 में दर्ज वित्तीय ठगी की घटनाएँ", url: "https://telanganatoday.com/over-36-lakh-cyber-fraud-cases-reported-across-india-in-2024", src: "Telangana Today" },
+  { v: "36.37 lakh", en: "financial fraud incidents reported in 2024", hi: "2024 में दर्ज वित्तीय ठगी की घटनाएँ", url: "https://www.theweek.in/wire-updates/business/2025/07/22/del23-lsq-cyber-fraud.html", src: "The Week (PTI)" },
 ];
 
 export function LandingClient() {
@@ -102,6 +102,7 @@ export function LandingClient() {
               <span className="rounded-full bg-warn-soft px-2 py-0.5 text-xs font-bold text-warn">{t("teaser_api_badge")}</span>
             </h2>
             <p className="mt-2 text-sm text-muted">{t("teaser_api_d")}</p>
+            <Link href="/business" className="tap mt-1 text-sm font-bold text-accent-text underline">{lang === "hi" ? "निवेशक पेज देखें" : "See the business case"}</Link>
           </div>
         </div>
       </section>

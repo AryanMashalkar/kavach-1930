@@ -14,6 +14,7 @@ export const DICT = {
   nav_analyze: e("Analyze", "जाँच"),
   nav_guard: e("Live Guard", "लाइव गार्ड"),
   nav_rescue: e("Rescue", "बचाव"),
+  nav_business: e("Business", "व्यवसाय"),
   lang_toggle: e("हिंदी", "English"),
   lang_toggle_label: e("Switch to Hindi", "Switch to English"),
   footer: e("Kavach-1930 is a prototype built for BUILD 2036. Samples are fictional. If you have lost money, call", "कवच-1930 BUILD 2036 के लिए बना एक प्रोटोटाइप है। सभी नमूने काल्पनिक हैं। अगर आपके पैसे जा चुके हैं तो तुरंत कॉल करें"),

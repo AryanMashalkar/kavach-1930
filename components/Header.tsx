@@ -11,6 +11,7 @@ const NAV: { href: string; key: Key }[] = [
   { href: "/analyze", key: "nav_analyze" },
   { href: "/guard", key: "nav_guard" },
   { href: "/rescue", key: "nav_rescue" },
+  { href: "/business", key: "nav_business" },
 ];
 
 export function Header() {
@@ -38,7 +39,7 @@ export function Header() {
           </button>
           <ThemeToggle />
         </div>
-        <nav aria-label="Main" className="order-3 grid w-full grid-cols-4 gap-1 pb-2 sm:order-2 sm:flex sm:w-auto sm:items-center sm:pb-0">
+        <nav aria-label="Main" className="order-3 grid w-full grid-cols-5 gap-1 pb-2 sm:order-2 sm:flex sm:w-auto sm:items-center sm:pb-0">
           {NAV.map((n) => {
             const active = pathname === n.href;
             return (

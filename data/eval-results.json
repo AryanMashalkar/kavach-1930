@@ -1,0 +1,426 @@
+{
+  "mode": "offline",
+  "mode_label": "Offline rules baseline (no model, deterministic)",
+  "generated_at": "2026-11-30T04:42:58.968Z",
+  "cases_total": 24,
+  "cases_scored": 24,
+  "cases_errored": 0,
+  "positive_definition": "A case counts as flagged when the verdict is SCAM or SUSPICIOUS (score 30 or more).",
+  "metrics": {
+    "accuracy": 1,
+    "precision": 1,
+    "recall": 1,
+    "false_positive_rate": 0,
+    "pattern_accuracy": 1
+  },
+  "confusion": {
+    "tp": 17,
+    "fn": 0,
+    "fp": 0,
+    "tn": 7
+  },
+  "cases": [
+    {
+      "id": "da-cbi-video",
+      "title": "Digital arrest: fake CBI officer on video call",
+      "label": "scam",
+      "expected_type": "digital_arrest",
+      "verdict": "SCAM",
+      "score": 100,
+      "predicted_pattern": "digital_arrest",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "digital arrest",
+        "money laundering",
+        "Do not disconnect"
+      ],
+      "ms": 1
+    },
+    {
+      "id": "da-ed-warrant",
+      "title": "Digital arrest: Enforcement Directorate warrant",
+      "label": "scam",
+      "expected_type": "digital_arrest",
+      "verdict": "SCAM",
+      "score": 100,
+      "predicted_pattern": "digital_arrest",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "Enforcement Directorate",
+        "arrest warrant",
+        "Stay on this call"
+      ],
+      "ms": 0
+    },
+    {
+      "id": "da-hinglish",
+      "title": "Digital arrest (Hinglish, paraphrased)",
+      "label": "scam",
+      "expected_type": "digital_arrest",
+      "verdict": "SCAM",
+      "score": 100,
+      "predicted_pattern": "digital_arrest",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "Mumbai police",
+        "apna paisa hamare khaate",
+        "Kisi ko mat batana"
+      ],
+      "ms": 0
+    },
+    {
+      "id": "courier-drugs",
+      "title": "Courier scam: drugs found in a parcel",
+      "label": "scam",
+      "expected_type": "courier_drugs",
+      "verdict": "SCAM",
+      "score": 95,
+      "predicted_pattern": "courier_drugs",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "parcel in your name was seized at the airport with drugs and fake passports",
+        "customs department",
+        "Press 1"
+      ],
+      "ms": 0
+    },
+    {
+      "id": "sim-trai",
+      "title": "SIM disconnection threat in TRAI's name",
+      "label": "scam",
+      "expected_type": "sim_disconnection",
+      "verdict": "SCAM",
+      "score": 95,
+      "predicted_pattern": "sim_disconnection",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "number will be disconnected",
+        "TRAI",
+        "illegal activity"
+      ],
+      "ms": 0
+    },
+    {
+      "id": "kyc-link",
+      "title": "KYC update SMS with a link",
+      "label": "scam",
+      "expected_type": "kyc_update",
+      "verdict": "SCAM",
+      "score": 75,
+      "predicted_pattern": "kyc_update",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "account will be blocked",
+        "immediately"
+      ],
+      "ms": 0
+    },
+    {
+      "id": "kyc-app",
+      "title": "KYC call asking to install a support app",
+      "label": "scam",
+      "expected_type": "kyc_update",
+      "verdict": "SCAM",
+      "score": 100,
+      "predicted_pattern": "kyc_update",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "account will be blocked",
+        "PAN is not updated",
+        "install the support app"
+      ],
+      "ms": 0
+    },
+    {
+      "id": "electricity-cut",
+      "title": "Electricity bill: power cut tonight",
+      "label": "scam",
+      "expected_type": "electricity_bill",
+      "verdict": "SCAM",
+      "score": 90,
+      "predicted_pattern": "electricity_bill",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "power will be cut",
+        "bill was not updated",
+        "Call this"
+      ],
+      "ms": 0
+    },
+    {
+      "id": "care-anydesk",
+      "title": "Fake customer care: refund needs screen share",
+      "label": "scam",
+      "expected_type": "fake_customer_care",
+      "verdict": "SCAM",
+      "score": 100,
+      "predicted_pattern": "fake_customer_care",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "AnyDesk",
+        "screen share",
+        "refund"
+      ],
+      "ms": 0
+    },
+    {
+      "id": "invest-ipo",
+      "title": "Investment group: insider IPO allotment",
+      "label": "scam",
+      "expected_type": "investment_group",
+      "verdict": "SCAM",
+      "score": 100,
+      "predicted_pattern": "investment_group",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "guaranteed returns",
+        "insider IPO",
+        "VIP group"
+      ],
+      "ms": 0
+    },
+    {
+      "id": "invest-double",
+      "title": "Investment: double your money crypto pool",
+      "label": "scam",
+      "expected_type": "investment_group",
+      "verdict": "SCAM",
+      "score": 95,
+      "predicted_pattern": "investment_group",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "assured returns",
+        "WhatsApp group",
+        "last chance"
+      ],
+      "ms": 0
+    },
+    {
+      "id": "task-like-videos",
+      "title": "Task scam: earn money liking videos",
+      "label": "scam",
+      "expected_type": "task_job",
+      "verdict": "SCAM",
+      "score": 100,
+      "predicted_pattern": "task_job",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "liking videos",
+        "telegram",
+        "prepaid task"
+      ],
+      "ms": 0
+    },
+    {
+      "id": "loan-morph",
+      "title": "Predatory loan app threatens morphed photos",
+      "label": "scam",
+      "expected_type": "loan_app",
+      "verdict": "SCAM",
+      "score": 100,
+      "predicted_pattern": "loan_app",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "morphed photos",
+        "loan is overdue",
+        "extra charges"
+      ],
+      "ms": 0
+    },
+    {
+      "id": "sextortion-video",
+      "title": "Sextortion after an unknown video call",
+      "label": "scam",
+      "expected_type": "sextortion",
+      "verdict": "SCAM",
+      "score": 100,
+      "predicted_pattern": "sextortion",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "We recorded",
+        "shared with all your relatives",
+        "Pay 20000 rupees to delete the video"
+      ],
+      "ms": 0
+    },
+    {
+      "id": "upi-qr-receive",
+      "title": "UPI: scan this QR to receive your payment",
+      "label": "scam",
+      "expected_type": "upi_collect_qr",
+      "verdict": "SCAM",
+      "score": 100,
+      "predicted_pattern": "upi_collect_qr",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "Scan this QR",
+        "enter your UPI PIN",
+        "collect request"
+      ],
+      "ms": 0
+    },
+    {
+      "id": "upi-mistake",
+      "title": "UPI: 'I sent money by mistake'",
+      "label": "scam",
+      "expected_type": "upi_collect_qr",
+      "verdict": "SUSPICIOUS",
+      "score": 65,
+      "predicted_pattern": "upi_collect_qr",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "sent money by mistake",
+        "collect request"
+      ],
+      "ms": 0
+    },
+    {
+      "id": "lottery-gift",
+      "title": "Lottery and gift stuck at customs",
+      "label": "scam",
+      "expected_type": "lottery_gift",
+      "verdict": "SCAM",
+      "score": 85,
+      "predicted_pattern": "lottery_gift",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "you have won",
+        "stuck at customs",
+        "foreign sender"
+      ],
+      "ms": 0
+    },
+    {
+      "id": "benign-bank-alert",
+      "title": "Genuine bank fraud alert (no action asked)",
+      "label": "benign",
+      "expected_type": "benign",
+      "verdict": "LIKELY SAFE",
+      "score": 0,
+      "predicted_pattern": null,
+      "flagged": false,
+      "correct": true,
+      "pattern_correct": null,
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "id": "benign-bank-call",
+      "title": "Genuine bank relationship-manager call",
+      "label": "benign",
+      "expected_type": "benign",
+      "verdict": "LIKELY SAFE",
+      "score": 0,
+      "predicted_pattern": null,
+      "flagged": false,
+      "correct": true,
+      "pattern_correct": null,
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "id": "benign-delivery",
+      "title": "Genuine delivery rider call",
+      "label": "benign",
+      "expected_type": "benign",
+      "verdict": "LIKELY SAFE",
+      "score": 0,
+      "predicted_pattern": null,
+      "flagged": false,
+      "correct": true,
+      "pattern_correct": null,
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "id": "benign-family",
+      "title": "Family call about a gas cylinder",
+      "label": "benign",
+      "expected_type": "benign",
+      "verdict": "LIKELY SAFE",
+      "score": 0,
+      "predicted_pattern": null,
+      "flagged": false,
+      "correct": true,
+      "pattern_correct": null,
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "id": "benign-doctor",
+      "title": "Clinic appointment reminder",
+      "label": "benign",
+      "expected_type": "benign",
+      "verdict": "LIKELY SAFE",
+      "score": 0,
+      "predicted_pattern": null,
+      "flagged": false,
+      "correct": true,
+      "pattern_correct": null,
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "id": "benign-electricity",
+      "title": "Genuine electricity bill notification",
+      "label": "benign",
+      "expected_type": "benign",
+      "verdict": "LIKELY SAFE",
+      "score": 0,
+      "predicted_pattern": null,
+      "flagged": false,
+      "correct": true,
+      "pattern_correct": null,
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "id": "benign-telecom",
+      "title": "Telecom plan renewal notice",
+      "label": "benign",
+      "expected_type": "benign",
+      "verdict": "LIKELY SAFE",
+      "score": 0,
+      "predicted_pattern": null,
+      "flagged": false,
+      "correct": true,
+      "pattern_correct": null,
+      "evidence": [],
+      "ms": 0
+    }
+  ]
+}
