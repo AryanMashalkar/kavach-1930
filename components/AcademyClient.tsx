@@ -22,6 +22,7 @@ export function AcademyClient() {
   const [saved, setSaved] = useState<Saved>({ progress: {}, name: "" });
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState<Scenario | null>(null);
+  const [certHint, setCertHint] = useState(false);
 
   useEffect(() => {
     try {
@@ -56,7 +57,16 @@ export function AcademyClient() {
           <h2 className="text-lg font-extrabold">{L("Scam-Proof Score", "स्कैम-प्रूफ़ स्कोर")}</h2>
           <p className="text-muted">{overall.completed ? <>{L("Badge", "बैज")}: <b data-testid="academy-level" className="text-ink">{level.name[lang]}</b> · {L(`${overall.completed} of ${overall.total} scenarios played`, `${overall.total} में से ${overall.completed} परिदृश्य खेले`)}</> : L("Play a scenario to earn your first score. Your progress is saved on this device.", "पहला स्कोर पाने के लिए कोई परिदृश्य खेलें। आपकी प्रगति इसी डिवाइस पर सहेजी जाती है।")}</p>
         </div>
-        <a href="#certificate" className={`btn ${overall.completed ? "btn-primary" : "btn-ghost"}`}>{L("Get my certificate", "मेरा प्रमाणपत्र पाएँ")}</a>
+        <div className="flex flex-col items-start gap-1">
+          {overall.completed ? (
+            <a href="#certificate" className="btn btn-primary">{L("Get my certificate", "मेरा प्रमाणपत्र पाएँ")}</a>
+          ) : (
+            <>
+              <button type="button" className="btn btn-ghost" data-testid="cert-locked" onClick={() => { setCertHint(true); document.getElementById("certificate")?.scrollIntoView({ behavior: "smooth" }); }}>{L("Get my certificate", "मेरा प्रमाणपत्र पाएँ")}</button>
+              {certHint && <p role="status" className="text-sm font-bold text-warn">{L("Finish a scenario first", "पहले एक परिदृश्य पूरा करें")}</p>}
+            </>
+          )}
+        </div>
       </section>
 
       <section aria-label={L("Scenarios", "परिदृश्य")} className="mt-6 grid gap-3 sm:grid-cols-2">

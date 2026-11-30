@@ -15,15 +15,16 @@ const TABS: { id: Tab; label: Key; Icon: typeof MicIcon }[] = [
 const ACCEPT = [...AUDIO_EXTS, ...IMAGE_EXTS].map((e) => `.${e}`).join(",");
 const mb = (b: number) => (b / (1024 * 1024)).toFixed(1);
 
-export function validateFile(file: { name: string; size: number }): string | null {
+/** Returns an i18n key plus the file name/size for the message, or null when the file is fine. */
+export function validateFile(file: { name: string; size: number }): { key: Key; name: string; mb?: string } | null {
   const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
   if (![...AUDIO_EXTS, ...IMAGE_EXTS].includes(ext)) {
-    return `"${file.name}" is not a supported file type. Use mp3, m4a, wav, ogg or webm audio, or a png, jpg or webp screenshot.`;
+    return { key: "err_file_type", name: file.name };
   }
   if (file.size > MAX_UPLOAD_BYTES) {
-    return `"${file.name}" is ${mb(file.size)} MB. The limit is 15 MB, please choose a smaller file.`;
+    return { key: "err_file_big", name: file.name, mb: mb(file.size) };
   }
-  if (file.size === 0) return `"${file.name}" is empty.`;
+  if (file.size === 0) return { key: "err_file_empty", name: file.name };
   return null;
 }
 
@@ -39,8 +40,8 @@ export function InputPanel({ busy, onFile, onText, initialText }: Props) {
   const { t } = useLang();
   const [tab, setTab] = useState<Tab>("upload");
   const [text, setText] = useState("");
-  const [fileError, setFileError] = useState<string | null>(null);
-  const [pasteError, setPasteError] = useState<string | null>(null);
+  const [fileError, setFileError] = useState<ReturnType<typeof validateFile>>(null);
+  const [pasteError, setPasteError] = useState(false);
   const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -74,10 +75,10 @@ export function InputPanel({ busy, onFile, onText, initialText }: Props) {
 
   const submitText = () => {
     if (text.trim().length < 5) {
-      setPasteError("Paste the message or call transcript first (at least a few words).");
+      setPasteError(true);
       return;
     }
-    setPasteError(null);
+    setPasteError(false);
     onText(text);
   };
 
@@ -135,7 +136,7 @@ export function InputPanel({ busy, onFile, onText, initialText }: Props) {
             </label>
             {fileError && (
               <p role="alert" className="mt-3 rounded-xl bg-scam-soft p-3 text-sm font-semibold text-scam">
-                {fileError}
+                {`"${fileError.name}" ${t(fileError.key)}`}
               </p>
             )}
           </div>
@@ -171,7 +172,7 @@ export function InputPanel({ busy, onFile, onText, initialText }: Props) {
         {tab === "paste" && (
           <div role="tabpanel" id="panel-paste" aria-labelledby="tab-paste">
             <label htmlFor="paste-text" className="sr-only">
-              Paste a suspicious message or call transcript
+              {t("paste_label")}
             </label>
             <textarea
               id="paste-text"
@@ -183,7 +184,7 @@ export function InputPanel({ busy, onFile, onText, initialText }: Props) {
             />
             {pasteError && (
               <p role="alert" className="mt-2 text-sm font-semibold text-scam">
-                {pasteError}
+                {t("err_paste_empty")}
               </p>
             )}
             <button type="button" onClick={submitText} disabled={busy} className="btn btn-primary mt-3 w-full">

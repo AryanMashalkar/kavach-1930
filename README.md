@@ -14,6 +14,14 @@ Indians lost Rs 22,845 crore to cyber fraud in 2024, up about 206% on 2023, acro
 |---|---|---|
 | ![Analyze result](docs/screenshots/analyze-result-mobile.png) | ![Home](docs/screenshots/home-mobile.png) | ![Business](docs/screenshots/business-mobile.png) |
 
+| Suspect Lookup | Kavach Academy | Fraud-team Console |
+|---|---|---|
+| ![Lookup](docs/screenshots/lookup-desktop.png) | ![Academy](docs/screenshots/academy-desktop.png) | ![Console](docs/screenshots/console-desktop.png) |
+
+| Scam Pulse | Developers (API docs) |
+|---|---|
+| ![Pulse](docs/screenshots/pulse-desktop.png) | ![Developers](docs/screenshots/developers-desktop.png) |
+
 More in [docs/screenshots](docs/screenshots): Live Guard, Rescue, Architecture, Eval (mobile and desktop).
 
 ## Features
@@ -23,7 +31,13 @@ More in [docs/screenshots](docs/screenshots): Live Guard, Rescue, Architecture, 
 - **Live Call Guard** (`/guard`): listens in short chunks during a call and sounds an alarm as risk rises.
 - **Golden-hour Rescue** (`/rescue`): if money was already sent, a time-boxed checklist for the first hour.
 - **Family Shield and read-aloud**: share a warning with relatives; explanations can be read out for non-readers.
-- **Hindi and English** across the interface; light and dark themes; mobile-first.
+- **Suspect Lookup** (`/lookup`): paste a phone number, UPI ID or link and get a heuristic risk read with bilingual reasons, plus a match against a clearly labelled demo community blocklist and your own past analyses.
+- **Kavach Academy** (`/academy`): a safe scam simulator with six branching scenarios, coaching on every choice, a Scam-Proof Score, badges and a shareable certificate (unlocked after the first finished scenario). Progress stays on your device.
+- **Fraud-team Console** (`/console`): a triage view for bank and cyber-cell analysts over seeded fictional cases, with verdicts and verbatim evidence.
+- **Scam Pulse** (`/pulse`): a state-by-state tile map and trend view of scam types (illustrative demo data).
+- **Public API** (`POST /api/v1/analyze`, docs at `/developers`): send the key in the `x-kavach-key` header. The public sandbox key `demo_kavach_sandbox_2036` reaches a rate-limited demo API.
+- **PWA with share target**: installable, works offline for the shell, and on Android you can share text from WhatsApp or SMS straight into the Paste tab.
+- **Six output languages** for verdict explanations, with Hindi and English for the full interface; light and dark themes; mobile-first.
 - **Investor brief** (`/business`), **architecture** (`/architecture`) and **evaluation** (`/eval`) pages.
 
 ## Architecture
@@ -34,9 +48,9 @@ Intake, then one structured Gemini call (with a model fallback chain), then a qu
 
 `npm run eval` scores 24 labeled, fictional transcripts (17 scams across 12 scam types, 7 benign bank, delivery, family, clinic and utility messages) and writes `data/eval-results.json`, rendered at `/eval` with a confusion matrix and a per-case table.
 
-Committed result (mode: **offline rules baseline, no model**): accuracy 100%, precision 100%, recall 100%, false-positive rate 0%, scam-type accuracy 100% (TP 17, FN 0, FP 0, TN 7).
+Live run (mode: **live**, model `gemini-3.1-flash-lite`): 23 of the 24 cases were scored, and all 23 were classified correctly; 1 case timed out and is not counted. Treat this as early validation on a small, synthetic, in-distribution set of fictional cases, not a claim of real-world accuracy. Results are in `data/eval-results.json` and rendered at `/eval`.
 
-Read this honestly: the offline baseline is a deterministic keyword-rules classifier whose rules and test cases were written by the same author, so a perfect score is a sanity check of the harness, not evidence of real-world accuracy. Run `npm run eval -- --live` with a key to score the actual Gemini pipeline on the same cases; that run overwrites the results file with `mode: live`. The set is small (24) and in-distribution; treat it as a starting point for a larger held-out set.
+The offline baseline (`npm run eval` without `--live`) is a deterministic keyword-rules classifier whose rules and cases were written by the same author, so its perfect score only sanity-checks the harness. Run `npm run eval -- --live` with a key to reproduce the live run; it overwrites the results file. A larger held-out set is the next step.
 
 ## Business model
 
@@ -60,7 +74,7 @@ With no key the app runs in demo mode and works out of the box on the built-in f
 
 ```bash
 npm run build && npm start     # production
-npm run test                   # quote verification, PII guard, data files, samples, guard route
+npm run test                   # quote verification, PII guard, fact base and samples through the pipeline, lookup heuristics, console triage, Academy scoring, Pulse data (3 scripts)
 npm run eval                   # offline eval; add -- --live for Gemini
 npm run smoke                  # one live Gemini pipeline run (needs a key)
 ```
