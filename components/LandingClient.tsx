@@ -55,6 +55,19 @@ export function LandingClient() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-5xl px-4 pt-12" aria-labelledby="decoy-h">
+        <div data-testid="decoy-card" className="overflow-hidden rounded-3xl border border-line bg-[#0b141a] p-6 text-[#e9edef] shadow-xl sm:p-8">
+          <span className="rounded-full bg-[#25d366] px-2.5 py-0.5 text-xs font-extrabold text-[#0b141a]">{lang === "hi" ? "नया" : "New"}</span>
+          <h2 id="decoy-h" className="mt-3 text-2xl font-extrabold tracking-tight">{lang === "hi" ? "कवच डिकॉय: ठग को उसी के खेल में उलझाएँ" : "Kavach Decoy: waste the scammer's time"}</h2>
+          <p className="mt-2 max-w-3xl text-sm text-[#aebac1]">
+            {lang === "hi"
+              ? "कमला देवी जी, इंदौर की एक धीमी और उलझी हुई 68 वर्षीय दादी, ठग को घंटों बातों में रखती हैं और उससे उसकी UPI ID, नंबर और लिंक उगलवाती हैं। आप हर जवाब खुद भेजते हैं; कवच कभी पैसा, OTP या निजी जानकारी नहीं देता।"
+              : "Kamla Devi ji, a slow, confused 68-year-old from Indore, keeps a scammer typing while he reveals his UPI ID, number and link. You send every reply yourself; Kavach never shares money, OTPs or personal data."}
+          </p>
+          <Link href="/decoy" className="btn mt-4 bg-[#25d366] font-extrabold text-[#0b141a] hover:bg-[#3ee27b]">{lang === "hi" ? "डेमो देखें" : "Watch a demo"} <ArrowIcon /></Link>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-5xl px-4 py-12" aria-labelledby="stats-h">
         <h2 id="stats-h" className="text-2xl font-extrabold tracking-tight">{t("stats_title")}</h2>
         <ul className="mt-5 grid gap-3 sm:grid-cols-3">

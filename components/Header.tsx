@@ -15,7 +15,10 @@ const NAV: { href: string; key: Key }[] = [
   { href: "/rescue", key: "nav_rescue" },
 ];
 
+const DECOY = { href: "/decoy", en: "Decoy", hi: "डिकॉय" };
+
 const MORE: { href: string; en: string; hi: string; d_en: string; d_hi: string }[] = [
+  { href: "/decoy", en: "Kavach Decoy", hi: "कवच डिकॉय", d_en: "AI scam-baiting: waste a scammer's time", d_hi: "AI ठग-उलझाव: ठग का समय बर्बाद करें" },
   { href: "/lookup", en: "Suspect Lookup", hi: "संदिग्ध जाँच", d_en: "Check a number, UPI ID or link", d_hi: "नंबर, UPI ID या लिंक जाँचें" },
   { href: "/academy", en: "Academy", hi: "अकादमी", d_en: "Scam simulator and certificate", d_hi: "ठगी सिमुलेटर और प्रमाणपत्र" },
   { href: "/pulse", en: "Scam Pulse", hi: "ठगी नब्ज़", d_en: "Trends and state heat map", d_hi: "चलन और राज्यवार हीट मैप" },
@@ -83,6 +86,9 @@ export function Header() {
               </Link>
             );
           })}
+          <Link href={DECOY.href} aria-current={pathname === DECOY.href ? "page" : undefined} className={item(pathname === DECOY.href).replace("inline-flex", "hidden sm:inline-flex")}>
+            {L(DECOY.en, DECOY.hi)}
+          </Link>
           <div ref={wrapRef} className="contents">
             <button
               type="button"

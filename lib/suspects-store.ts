@@ -39,3 +39,19 @@ export function saveSuspects(r: Pick<AnalysisResult, "verdict" | "suspects">) {
     /* storage unavailable */
   }
 }
+
+/** Adds identifiers (phone, UPI ID, link) captured elsewhere, such as the Decoy chat, so Suspect Lookup flags them. */
+export function addSuspects(items: { type: LocalSuspect["type"]; value: string }[]) {
+  try {
+    const all = readSuspects();
+    const at = new Date().toISOString();
+    for (const { type, value } of items) {
+      const i = all.findIndex((s) => s.value.toLowerCase() === value.toLowerCase() && s.type === type);
+      if (i >= 0) all.splice(i, 1);
+      all.unshift({ value, type, verdict: "SCAM", at });
+    }
+    localStorage.setItem(SUSPECTS_KEY, JSON.stringify(all.slice(0, 100)));
+  } catch {
+    /* storage unavailable */
+  }
+}
