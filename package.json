@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "tsx scripts/check-hedge.ts && tsx scripts/check-decoy.ts && tsx scripts/check-eval-cases.ts && tsx scripts/check-quotes.ts && tsx scripts/check-sprint3.ts && tsx scripts/check-sprint3-data.ts && tsx scripts/check-injection.ts && tsx scripts/check-ssrf.ts && tsx scripts/check-xray.ts",
+    "test": "tsx scripts/check-hedge.ts && tsx scripts/check-decoy.ts && tsx scripts/check-eval-cases.ts && tsx scripts/check-quotes.ts && tsx scripts/check-sprint3.ts && tsx scripts/check-sprint3-data.ts && tsx scripts/check-injection.ts && tsx scripts/check-ssrf.ts && tsx scripts/check-xray.ts && tsx scripts/check-qr.ts",
     "eval": "tsx scripts/eval.ts",
     "smoke": "tsx --env-file=.env.local scripts/live-smoke.ts",
     "smoke:timing": "tsx --env-file=.env.local scripts/live-smoke.ts --timing",
@@ -16,6 +16,7 @@
     "@fontsource-variable/manrope": "^5.3.0",
     "@fontsource-variable/noto-sans-devanagari": "^5.3.0",
     "@google/genai": "^3.6.1",
+    "jsqr": "^1.4.0",
     "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
@@ -23,9 +24,13 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24.0.0",
+    "@types/pngjs": "^6.0.5",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "playwright-core": "^1.65.1",
+    "pngjs": "^7.0.0",
+    "qrcode": "^1.5.4",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^5.9.0"
