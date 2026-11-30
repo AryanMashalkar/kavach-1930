@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { BlocklistEntry } from "@/data/blocklist";
 import { lookup, type LookupResult, type Risk } from "@/lib/lookup";
@@ -102,6 +103,9 @@ export function LookupClient({ blocklist }: { blocklist: BlocklistEntry[] }) {
             {result.type !== "unknown" && <span className="num text-sm font-bold text-muted">{L("Risk score", "जोखिम स्कोर")} {result.score}/100</span>}
           </div>
           <p className="mt-2 break-all font-mono text-sm text-muted">{result.input}</p>
+          {result.type === "url" && (
+            <Link href={`/xray?u=${encodeURIComponent(result.input)}`} data-testid="lookup-xray" className="btn btn-primary mt-3">{L("X-ray this link: follow redirects, domain age, certificate", "इस लिंक का एक्स-रे: रीडायरेक्ट, डोमेन की उम्र, प्रमाणपत्र")}</Link>
+          )}
           <h2 className="mt-4 text-lg font-extrabold">{L("Why", "क्यों")}</h2>
           <ul className="mt-2 space-y-3">
             {result.reasons.map((r, i) => (

@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "tsx scripts/check-hedge.ts && tsx scripts/check-decoy.ts && tsx scripts/check-eval-cases.ts && tsx scripts/check-quotes.ts && tsx scripts/check-sprint3.ts && tsx scripts/check-sprint3-data.ts && tsx scripts/check-injection.ts",
+    "test": "tsx scripts/check-hedge.ts && tsx scripts/check-decoy.ts && tsx scripts/check-eval-cases.ts && tsx scripts/check-quotes.ts && tsx scripts/check-sprint3.ts && tsx scripts/check-sprint3-data.ts && tsx scripts/check-injection.ts && tsx scripts/check-ssrf.ts && tsx scripts/check-xray.ts",
     "eval": "tsx scripts/eval.ts",
     "smoke": "tsx --env-file=.env.local scripts/live-smoke.ts",
     "smoke:timing": "tsx --env-file=.env.local scripts/live-smoke.ts --timing",

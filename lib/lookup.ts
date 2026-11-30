@@ -91,13 +91,13 @@ export function hostOf(raw: string): string {
   return s;
 }
 
-function registrable(host: string): string {
+export function registrable(host: string): string {
   const parts = host.split(".");
   if (parts.length <= 2) return host;
   const last2 = parts.slice(-2).join(".");
   return TWO_PART_TLDS.includes(last2) ? parts.slice(-3).join(".") : last2;
 }
-const tldOf = (host: string) => host.split(".").pop() ?? "";
+export const tldOf = (host: string) => host.split(".").pop() ?? "";
 
 export function normalizePhone(raw: string): string {
   const digits = raw.replace(/\D/g, "");
