@@ -46,6 +46,7 @@ export function BusinessClient() {
     ["gtm", L("Go-to-market", "बाज़ार में उतरना")],
     ["competition", L("Competition", "प्रतिस्पर्धा")],
     ["roadmap", L("Roadmap", "रोडमैप")],
+    ["indore", L("Indore pilot", "इंदौर पायलट")],
     ["regulation", L("Regulation", "नियामक")],
     ["sources", L("Sources", "स्रोत")],
   ];
@@ -246,6 +247,52 @@ export function BusinessClient() {
                 <span className="absolute -left-[1.85rem] top-1 h-3 w-3 rounded-full bg-accent" aria-hidden />
                 <p className="num font-extrabold text-accent-text">{y}</p>
                 <p className="text-sm text-muted">{d}</p>
+              </li>
+            ))}
+          </ol>
+        </Section>
+
+        <Section id="indore" kicker={L("Proposed pilot", "प्रस्तावित पायलट")} title={L("Indore launch plan (proposed)", "इंदौर लॉन्च योजना (प्रस्तावित)")}>
+          <p data-testid="indore-banner" className="rounded-xl border border-warn bg-warn-soft px-4 py-3 text-sm font-bold text-warn">
+            {L("Proposed: no partner engaged yet. Nothing on this page claims a signed pilot, a user count or an endorsement.", "प्रस्तावित: अभी किसी भागीदार से बात नहीं हुई है। इस पन्ने पर किसी हस्ताक्षरित पायलट, उपयोगकर्ता संख्या या समर्थन का दावा नहीं है।")}
+          </p>
+          <p className="mt-4 max-w-3xl text-sm text-muted">
+            {L("Why Indore: it is the builder's home city, so the team can run on-the-ground sessions and judge Hindi, Hinglish and local-bank scam scripts first-hand. The plan below is what we would ask for, not what exists.", "इंदौर क्यों: यह निर्माता का अपना शहर है, इसलिए टीम ज़मीन पर सत्र चला सकती है और हिंदी, हिंग्लिश व स्थानीय बैंक की ठगी-स्क्रिप्टों को सीधे परख सकती है। नीचे की योजना वह है जो हम माँगेंगे, जो मौजूद है वह नहीं।")}
+          </p>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2" data-testid="indore-partners">
+            {[
+              [L("Indore Cyber Cell (to be approached)", "इंदौर साइबर सेल (संपर्क किया जाना है)"), L("Evaluate the Fraud Console and complaint drafts on anonymised, consented cases. Kavach files nothing; officers stay in charge.", "गुमनाम, सहमति वाले केस पर फ़्रॉड कंसोल और शिकायत मसौदे परखना। कवच कुछ दर्ज नहीं करता; अधिकारी ही निर्णय लेते हैं।")],
+              [L("MP Police 1930 desk (to be approached)", "एमपी पुलिस 1930 डेस्क (संपर्क किया जाना है)"), L("Test whether the structured complaint draft saves intake time, and whether Decoy intel (UPI IDs, numbers) is useful for the desk.", "देखना कि संरचित शिकायत मसौदा इनटेक का समय बचाता है या नहीं, और डिकॉय से मिली जानकारी (UPI ID, नंबर) डेस्क के काम की है या नहीं।")],
+              [L("Local cooperative banks (to be approached)", "स्थानीय सहकारी बैंक (संपर्क किया जाना है)"), L("Sandbox use of the screening API on customer-reported messages in shadow mode, plus branch awareness material for senior customers.", "ग्राहकों द्वारा बताए संदेशों पर स्क्रीनिंग API का सैंडबॉक्स उपयोग (शैडो मोड), और वरिष्ठ ग्राहकों के लिए शाखा जागरूकता सामग्री।")],
+              [L("Colleges for Kavach Academy (to be approached)", "कवच अकादमी के लिए कॉलेज (संपर्क किया जाना है)"), L("Student volunteers complete Academy scenarios, then run a short session with their own parents and grandparents.", "छात्र स्वयंसेवक अकादमी परिदृश्य पूरे करें, फिर अपने माता-पिता और दादा-दादी के साथ छोटा सत्र चलाएँ।")],
+            ].map(([t, d]) => (
+              <li key={t as string} className="card p-5">
+                <p className="font-extrabold">{t}</p>
+                <p className="mt-1 text-sm text-muted">{d}</p>
+              </li>
+            ))}
+          </ul>
+
+          <h3 className="mt-8 text-lg font-extrabold">{L("Success metrics (proposed targets, to be agreed with partners)", "सफलता के मापदंड (प्रस्तावित लक्ष्य, भागीदारों के साथ तय होंगे)")}</h3>
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-muted" data-testid="indore-metrics">
+            <li>{L("Verdict quality: false-positive rate on benign messages of 5 percent or less on a locally labeled set of at least 100 messages, reported with the full confusion matrix.", "वर्डिक्ट की गुणवत्ता: कम से कम 100 संदेशों के स्थानीय लेबल वाले सेट पर सुरक्षित संदेशों में गलत अलार्म 5 प्रतिशत या कम, पूरे कन्फ़्यूज़न मैट्रिक्स के साथ।")}</li>
+            <li>{L("Speed: median time from pasted message to verdict under 10 seconds on real phones and networks in Indore.", "गति: इंदौर के असली फ़ोन और नेटवर्क पर संदेश चिपकाने से वर्डिक्ट तक का औसत समय 10 सेकंड से कम।")}</li>
+            <li>{L("Helpline usefulness: at least half of 100 sampled complaint drafts rated usable without rewriting by a 1930 desk operator.", "हेल्पलाइन उपयोगिता: नमूने के 100 शिकायत मसौदों में से कम से कम आधे को 1930 डेस्क ऑपरेटर बिना दोबारा लिखे उपयोगी मानें।")}</li>
+            <li>{L("Awareness: Scam-Proof Score improves by at least 15 points between a student's first and third Academy scenario, measured on volunteers who opt in.", "जागरूकता: सहमति देने वाले स्वयंसेवकों में पहले और तीसरे अकादमी परिदृश्य के बीच स्कोर कम से कम 15 अंक बढ़े।")}</li>
+            <li>{L("Privacy: zero stored victim identifiers server-side, confirmed in a partner privacy review before any real data is used.", "निजता: सर्वर पर पीड़ित की कोई पहचान सहेजी न जाए, असली डेटा उपयोग से पहले भागीदार की निजता समीक्षा में पुष्टि।")}</li>
+          </ul>
+
+          <h3 className="mt-8 text-lg font-extrabold">{L("90-day timeline (proposed)", "90 दिन की समय-रेखा (प्रस्तावित)")}</h3>
+          <ol className="relative ml-2 mt-4 space-y-4 border-l-2 border-line pl-5" data-testid="indore-timeline">
+            {[
+              [L("Days 1 to 30", "दिन 1 से 30"), L("Outreach and agreements. Meet the four partner types, agree what data may be used, run a privacy review, and build a locally labeled test set from fictional and consented samples.", "संपर्क और सहमति। चारों भागीदार प्रकारों से मिलना, तय करना कि कौन सा डेटा उपयोग हो सकता है, निजता समीक्षा, और काल्पनिक व सहमति वाले नमूनों से स्थानीय लेबल वाला टेस्ट सेट बनाना।")],
+              [L("Days 31 to 60", "दिन 31 से 60"), L("Closed pilot. Academy sessions at two colleges, screening API in shadow mode with one cooperative bank, Console and complaint-draft review with the cyber cell and the 1930 desk.", "सीमित पायलट। दो कॉलेजों में अकादमी सत्र, एक सहकारी बैंक के साथ स्क्रीनिंग API शैडो मोड में, और साइबर सेल व 1930 डेस्क के साथ कंसोल और शिकायत मसौदे की समीक्षा।")],
+              [L("Days 61 to 90", "दिन 61 से 90"), L("Measure and decide. Publish the metrics above, including misses, and decide with partners whether to extend, change or stop.", "मापना और निर्णय। ऊपर के मापदंड, गलतियों समेत, प्रकाशित करना और भागीदारों के साथ तय करना कि आगे बढ़ाना, बदलना या रोकना है।")],
+            ].map(([d, t]) => (
+              <li key={d as string} className="relative">
+                <span className="absolute -left-[1.85rem] top-1 h-3 w-3 rounded-full bg-accent" aria-hidden />
+                <p className="num font-extrabold text-accent-text">{d}</p>
+                <p className="text-sm text-muted">{t}</p>
               </li>
             ))}
           </ol>
