@@ -1,4 +1,5 @@
 import { getFact, getPattern, playbook } from "./data";
+import { INJECTION_FLAG, boostForInjection, scanForInjection } from "./injection";
 import { isLocalOutLang } from "./types";
 import { extractSuspects, maskPii } from "./pii";
 import { verifyQuotes } from "./quotes";
@@ -70,7 +71,9 @@ export async function runPipeline(
 
   // 1. Intake
   const intake = await step("intake", emit, () => provider.intake(input), (o) => `${o.language} transcript, ${o.transcript.split("\n").length} lines, ${o.transcript.length} characters`);
-  const raw = intake.transcript;
+  // Untrusted text: normalise (invisible characters, look-alike letters) and scan for attempts to steer the AI.
+  const scan = scanForInjection(intake.transcript);
+  const raw = scan.normalized;
   if (raw.trim().length < 10) throw new Error("The input did not contain enough readable text to analyse.");
 
   // 2-5. ONE structured model call returns pattern, claims, score, evidence, actions and complaint.
@@ -87,7 +90,12 @@ export async function runPipeline(
   let quotesDropped = claimCheck.dropped.length;
   const evCheck = verifyQuotes<Evidence>(sections.evidence ?? [], raw);
   quotesDropped += evCheck.dropped.length;
+  if (scan.detected) {
+    const sig = scan.signals.find((x) => raw.includes(x.quote)) ?? null;
+    if (sig) evCheck.kept.push({ quote: sig.quote, kind: "flag", why_en: `${INJECTION_FLAG.label_en}: ${sig.label_en}. ${INJECTION_FLAG.why_en}`, why_hi: `${INJECTION_FLAG.label_hi}: ${sig.label_hi}। ${INJECTION_FLAG.why_hi}`, fact_id: null });
+  }
   let score = Math.round(clamp(sections.score, 0, 100));
+  if (scan.detected) score = boostForInjection(score);
   // A scam verdict must be backed by at least one verified red-flag quote.
   if (score >= 70 && !evCheck.kept.some((e) => e.kind === "flag")) score = 55;
   const verdict = verdictFromScore(score);
@@ -134,6 +142,7 @@ export async function runPipeline(
     playbook_version: `${playbook.version} (${playbook.updated})`,
     output_lang: input.outLang ?? "en",
     local: localOutput(input.outLang, sections),
+    ...(scan.detected ? { injection: { detected: true, signals: scan.signals.map((x) => ({ label_en: x.label_en, label_hi: x.label_hi, quote: x.quote })) } } : {}),
   };
 }
 

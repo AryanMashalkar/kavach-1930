@@ -21,4 +21,7 @@ const need = playbook.patterns.filter((p) => p.id !== "benign_bank_notice").leng
 if (scams.length < 40) fail(`expected at least 40 scams, got ${scams.length}`);
 if (EVAL_CASES.length - scams.length < 20) fail("expected at least 20 benign");
 if (types.size < need) fail(`scam types covered ${types.size} of ${need}`);
-console.log(`eval cases: ${scams.length} scams across ${types.size} types, ${EVAL_CASES.length - scams.length} benign, all with a basis`);
+const adv = EVAL_CASES.filter((c) => c.category === "adversarial");
+if (adv.length < 8) fail(`expected at least 8 adversarial cases, got ${adv.length}`);
+if (!adv.some((c) => c.label === "benign")) fail("adversarial group needs a benign look-alike");
+console.log(`eval cases (${adv.length} adversarial): ${scams.length} scams across ${types.size} types, ${EVAL_CASES.length - scams.length} benign, all with a basis`);

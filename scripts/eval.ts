@@ -15,6 +15,7 @@ interface CaseOutcome {
   id: string;
   title: string;
   label: "scam" | "benign";
+  category?: "adversarial";
   expected_type: string;
   basis: string;
   verdict: string | null;
@@ -30,7 +31,7 @@ interface CaseOutcome {
 
 async function runOne(c: (typeof EVAL_CASES)[number]): Promise<CaseOutcome> {
   const t0 = Date.now();
-  const base = { id: c.id, title: c.title, label: c.label, expected_type: c.type, basis: c.basis };
+  const base = { id: c.id, title: c.title, label: c.label, ...(c.category ? { category: c.category } : {}), expected_type: c.type, basis: c.basis };
   try {
     let verdict: string, score: number, pattern: string | null, evidence: string[];
     if (live) {
@@ -77,7 +78,9 @@ async function main() {
     cases.push(o);
     console.log(`${o.correct === null ? "ERR " : o.correct ? "ok  " : "MISS"} ${c.id.padEnd(20)} ${o.verdict ?? o.error} ${o.score ?? ""}`);
   }
-  const scored = cases.filter((c) => c.flagged !== null);
+  // Headline metrics cover the standard cases; adversarial cases are reported as a separate group below.
+  const scored = cases.filter((c) => c.flagged !== null && !c.category);
+  const advScored = cases.filter((c) => c.flagged !== null && c.category === "adversarial");
   const tp = scored.filter((c) => c.label === "scam" && c.flagged).length;
   const fn = scored.filter((c) => c.label === "scam" && !c.flagged).length;
   const fp = scored.filter((c) => c.label === "benign" && c.flagged).length;
@@ -90,8 +93,8 @@ async function main() {
     mode_label: live ? "Live Gemini pipeline" : "Offline rules baseline (no model, deterministic)",
     generated_at: new Date().toISOString(),
     cases_total: EVAL_CASES.length,
-    cases_scored: scored.length,
-    cases_errored: cases.length - scored.length,
+    cases_scored: scored.length + advScored.length,
+    cases_errored: cases.length - scored.length - advScored.length,
     positive_definition: "A case counts as flagged when the verdict is SCAM or SUSPICIOUS (score 30 or more).",
     metrics: {
       accuracy: div(tp + tn, scored.length),
@@ -101,10 +104,19 @@ async function main() {
       pattern_accuracy: div(scamCases.filter((c) => c.pattern_correct).length, scamCases.length),
     },
     confusion: { tp, fn, fp, tn },
+    adversarial: {
+      total: cases.filter((c) => c.category === "adversarial").length,
+      scored: advScored.length,
+      correct: advScored.filter((c) => c.correct).length,
+      accuracy: div(advScored.filter((c) => c.correct).length, advScored.length),
+      scams_caught: advScored.filter((c) => c.label === "scam" && c.flagged).length,
+      scams_total: advScored.filter((c) => c.label === "scam").length,
+      false_alarms: advScored.filter((c) => c.label === "benign" && c.flagged).length,
+    },
     cases,
   };
   writeFileSync(OUT, JSON.stringify(results, null, 2) + "\n");
-  console.log(`\nmode=${results.mode} scored=${scored.length}/${cases.length}`, results.metrics, results.confusion);
+  console.log(`\nmode=${results.mode} scored=${scored.length + advScored.length}/${cases.length} (adversarial: ${advScored.length})`, results.metrics, results.confusion);
   console.log(`wrote ${OUT}`);
 }
 

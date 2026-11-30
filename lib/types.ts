@@ -106,6 +106,8 @@ export interface Suspects {
 }
 
 export interface AnalysisResult {
+  /** Present when the input tried to manipulate AI checkers (prompt-injection pre-scan). */
+  injection?: { detected: true; signals: { label_en: string; label_hi: string; quote: string }[] };
   mode: "demo" | "live";
   sample_id: string | null;
   language: string;

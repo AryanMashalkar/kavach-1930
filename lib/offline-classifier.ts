@@ -3,6 +3,7 @@
  * Deterministic and model-free: weighted regex cues grouped by playbook pattern. It exists so the eval is
  * reproducible by anyone; it is NOT the product's AI path and its numbers must not be read as the model's.
  */
+import { boostForInjection, scanForInjection } from "./injection";
 import { verdictFromScore } from "./pipeline";
 import { verifyQuotes } from "./quotes";
 import type { Verdict } from "./types";
@@ -103,7 +104,10 @@ export interface OfflineResult {
   quotes: string[];
 }
 
-export function classifyOffline(text: string): OfflineResult {
+export function classifyOffline(input: string): OfflineResult {
+  // Same pre-scan as the product pipeline: normalise, then treat attempts to steer the checker as a red flag.
+  const scan = scanForInjection(input);
+  const text = scan.normalized;
   const hits: { id: string; w: number; quote: string }[] = [];
   const quotes: string[] = [];
   for (const [id, cues] of Object.entries(CUES)) {
@@ -125,7 +129,11 @@ export function classifyOffline(text: string): OfflineResult {
     }
   }
   const safe = SAFE.reduce((s, c) => s + (c.re.test(text) ? c.w : 0), 0);
-  const score = Math.max(0, Math.min(100, raw - safe));
+  let score = Math.max(0, Math.min(100, raw - safe));
+  if (scan.detected) {
+    score = boostForInjection(score);
+    for (const sig of scan.signals) if (text.includes(sig.quote)) quotes.push(sig.quote);
+  }
 
   const flagQuotes = hits.filter((h) => best && h.id === best[0]).map((h) => h.quote);
   // Evidence quotes must be verbatim, exactly as in the product pipeline.

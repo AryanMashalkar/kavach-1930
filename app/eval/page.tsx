@@ -9,6 +9,6 @@ export const metadata: Metadata = {
 };
 
 export default function EvalPage() {
-  const meta = EVAL_CASES.map((c) => ({ id: c.id, title: c.title, label: c.label, type: c.type, basis: c.basis, text: c.text }));
+  const meta = EVAL_CASES.map((c) => ({ id: c.id, title: c.title, label: c.label, type: c.type, basis: c.basis, text: c.text, category: c.category }));
   return <EvalClient results={results as never} meta={meta} />;
 }
