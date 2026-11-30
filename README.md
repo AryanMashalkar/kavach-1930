@@ -2,7 +2,7 @@
 
 **An AI shield for Indian families against "digital arrest" and UPI scams: paste or upload a suspicious call, chat or screenshot and get a verdict, the exact sentences that give the scam away, a Hindi and English explanation, and a complaint draft for helpline 1930.**
 
-Live demo: <add Vercel URL>
+Live demo: https://kavach-1930.vercel.app
 
 ## The problem
 

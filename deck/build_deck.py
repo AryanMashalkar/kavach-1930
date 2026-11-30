@@ -266,9 +266,9 @@ text(s, 5.25, 2.0, 4.2, 3.1, [("2027:", "consumer app + 3 bank API pilots"),
 
 # ---------- 13. Links ----------
 s = S[12]; set_title(s, "GitHub & Demo video URL")
-for i, (h, v) in enumerate([("GitHub repository", "https://github.com/<your-username>/kavach-1930"),
+for i, (h, v) in enumerate([("GitHub repository", "https://github.com/AryanMashalkar/kavach-1930"),
                             ("Demo video (2:05)", "https://youtu.be/<your-video-id>"),
-                            ("Live prototype", "https://<your-app>.vercel.app")]):
+                            ("Live prototype", "https://kavach-1930.vercel.app")]):
     y = 1.6 + i * 1.15
     card(s, 0.45, y, 9.1, 0.95)
     text(s, 0.65, y + 0.1, 8.7, 0.35, h, size=13, color=SAFF, bold_first=True)

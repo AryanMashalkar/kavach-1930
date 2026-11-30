@@ -10,13 +10,13 @@ Kavach-1930 is an AI shield for Indian families against "digital arrest" and UPI
 Next.js (App Router) + React + TypeScript + Tailwind CSS, installable PWA with service worker and Android share target. AI: Google Gemini via @google/genai (gemini-3.1-flash-lite primary) with structured JSON output and a hedged multi-model race with timeouts; Web Speech API for Hindi read-aloud. Trust and security layer: verbatim quote verifier, PII masking, prompt-injection detector with zero-width/homoglyph normalisation, SSRF-safe URL fetcher with DNS pinning, RDAP domain-age lookup, TLS inspection, rate limiting. Interop: REST API (/api/v1/analyze), STIX 2.1 and CSV export, jsQR, PDF complaint export. Quality: 150+ automated checks, Playwright browser tests, and a live eval harness of 68 advisory-modelled cases including adversarial attacks. Deployed on Vercel serverless; no database, nothing stored.
 
 ## GitHub Public Repository Link
-https://github.com/<your-username>/kavach-1930
+https://github.com/AryanMashalkar/kavach-1930
 
 ## Demo Video Link
 https://youtu.be/<your-video-id>
 
 ## Deployed Link
-https://<your-app>.vercel.app
+https://kavach-1930.vercel.app
 
 ---
 
@@ -40,8 +40,8 @@ What it does:
 
 Built for BUILD 2036, the official hackathon of the 11th TiE Global Summit 2026 (Frontier 03: Digital Infrastructure).
 
-Live demo: https://<your-app>.vercel.app
-Code: https://github.com/<your-username>/kavach-1930
+Live demo: https://kavach-1930.vercel.app
+Code: https://github.com/AryanMashalkar/kavach-1930
 
 Case sources: Reuters, PTI (via ThePrint, Scroll), The Tribune, Business Standard (Sep–Oct 2024). National figure: MHA reply in Rajya Sabha, via Inc42.
 Scam happening to you? Call 1930 or report at cybercrime.gov.in.
