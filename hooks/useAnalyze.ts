@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import { recordCheck } from "@/lib/impact";
 import type { AgentId, AnalysisResult, StreamEvent } from "@/lib/types";
 
 export interface StepState {
@@ -49,6 +50,7 @@ export function useAnalyze() {
       setNotice(e.reason);
     } else if (e.type === "result") {
       setResult(e.data);
+      recordCheck(e.data.verdict);
       setPhase("done");
     } else if (e.type === "error") {
       setError(e.message);

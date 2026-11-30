@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAnalyze } from "@/hooks/useAnalyze";
+import { useLang } from "@/lib/i18n";
 import { AgentStepper } from "./AgentStepper";
 import { InputPanel } from "./InputPanel";
 import { ChatIcon, LockIcon, PhoneIcon } from "./icons";
@@ -22,6 +23,7 @@ interface Props {
 }
 
 export function AnalyzeClient({ samples, playbookVersion, playbookUpdated }: Props) {
+  const { t, lang } = useLang();
   const { phase, steps, result, error, notice, runId, run, reset } = useAnalyze();
   const [activeSample, setActiveSample] = useState<string | null>(null);
   const traceRef = useRef<HTMLDivElement>(null);
@@ -60,14 +62,14 @@ export function AnalyzeClient({ samples, playbookVersion, playbookUpdated }: Pro
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:py-10">
-      <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Check a call or message</h1>
-      <p lang="hi" className="mt-1 text-lg font-semibold text-accent-text">संदिग्ध कॉल या मैसेज जाँचें</p>
+      <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t("an_title")}</h1>
+      <p lang={lang === "en" ? "hi" : "en"} className="mt-1 text-lg font-semibold text-accent-text">{t("an_sub")}</p>
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
         <span data-testid="playbook-version" className="num">
-          Playbook v{playbookVersion} &middot; updated {playbookUpdated}
+          {t("playbook", { v: playbookVersion, d: playbookUpdated })}
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <LockIcon width={14} height={14} /> Nothing you upload is stored.
+          <LockIcon width={14} height={14} /> {t("privacy_short")}
         </span>
       </div>
 
@@ -76,7 +78,7 @@ export function AnalyzeClient({ samples, playbookVersion, playbookUpdated }: Pro
       </div>
 
       <section aria-label="Samples" className="mt-5">
-        <h2 className="text-sm font-extrabold uppercase tracking-wider text-muted">Try a sample (all fictional)</h2>
+        <h2 className="text-sm font-extrabold uppercase tracking-wider text-muted">{t("try_sample")}</h2>
         <div className="mt-2 flex flex-wrap gap-2">
           {samples.map((s) => (
             <button
@@ -91,7 +93,7 @@ export function AnalyzeClient({ samples, playbookVersion, playbookUpdated }: Pro
               className="chip"
             >
               {s.kind === "call" ? <PhoneIcon width={16} height={16} /> : <ChatIcon width={16} height={16} />}
-              {s.label_en}
+              {lang === "hi" ? s.label_hi : s.label_en}
             </button>
           ))}
         </div>
@@ -107,14 +109,14 @@ export function AnalyzeClient({ samples, playbookVersion, playbookUpdated }: Pro
 
         {phase === "error" && error && (
           <section role="alert" data-testid="error-panel" className="card border-warn p-4 sm:p-5">
-            <h2 className="text-lg font-extrabold text-warn">We could not analyse that</h2>
+            <h2 className="text-lg font-extrabold text-warn">{t("err_title")}</h2>
             <p className="mt-2">{error}</p>
             <div className="mt-4 flex flex-col gap-2 sm:flex-row">
               <button type="button" className="btn btn-primary" onClick={() => runSample(samples[0].id)}>
-                Try a sample
+                {t("try_a_sample")}
               </button>
               <button type="button" className="btn btn-ghost" onClick={reset}>
-                Dismiss
+                {t("dismiss")}
               </button>
             </div>
           </section>
