@@ -64,7 +64,7 @@ export function parseRdap(domain: string, json: unknown, now = Date.now()): Rdap
 
 export async function lookupDomainAge(host: string, opts: FetchOptions = {}): Promise<RdapInfo> {
   const domain = registrable(host);
-  if (!domain.includes(".") || /^\d+(\.\d+){3}$/.test(domain)) return fail(domain, "Domain age does not apply to a raw IP address.", "कच्चे IP पते पर डोमेन की उम्र लागू नहीं होती।");
+  if (!host.includes(".") || /^[\d.]+$/.test(host) || host.includes(":")) return fail(domain, "Domain age does not apply to a raw IP address.", "कच्चे IP पते पर डोमेन की उम्र लागू नहीं होती।");
   try {
     const servers = await serversFor(tldOf(domain), opts);
     const urls = [...servers.map((s) => `${s.replace(/\/?$/, "/")}domain/${domain}`), `https://rdap.org/domain/${domain}`];

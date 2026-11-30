@@ -152,7 +152,7 @@ export function layoutGraph(campaigns: Campaign[], width = 800, height = 520): {
     const ring = [...c.caseIds.map((id) => ({ id: `case:${id}`, kind: "case" as const, label: id })), ...c.indicators.map((i) => ({ id: `ind:${i.key}`, kind: i.type, label: i.value }))];
     ring.forEach((n, k) => {
       const a = (k / ring.length) * Math.PI * 2;
-      const r = n.kind === "case" ? 38 : 70;
+      const r = n.kind === "case" ? 55 : 100;
       members.push({ ...n, campaign: c.id, x: centres[ci].x + Math.cos(a) * r, y: centres[ci].y + Math.sin(a) * r });
     });
     for (const i of c.indicators) for (const id of i.caseIds) if (c.caseIds.includes(id)) edges.push({ from: `case:${id}`, to: `ind:${i.key}`, campaign: c.id });
@@ -166,7 +166,7 @@ export function layoutGraph(campaigns: Campaign[], width = 800, height = 520): {
         const dx = a.x - b.x || 0.01;
         const dy = a.y - b.y || 0.01;
         const d2 = Math.max(dx * dx + dy * dy, 25);
-        const f = (2600 / d2) * cool;
+        const f = (36000 / d2) * cool;
         const d = Math.sqrt(d2);
         a.x += (dx / d) * f;
         a.y += (dy / d) * f;
@@ -177,15 +177,15 @@ export function layoutGraph(campaigns: Campaign[], width = 800, height = 520): {
         const dx = b.x - a.x;
         const dy = b.y - a.y;
         const d = Math.sqrt(dx * dx + dy * dy) || 1;
-        const f = (d - 80) * 0.06 * cool;
+        const f = (d - 125) * 0.05 * cool;
         a.x += (dx / d) * f;
         a.y += (dy / d) * f;
         b.x -= (dx / d) * f;
         b.y -= (dy / d) * f;
       }
       for (const m of members) {
-        m.x += (centres[ci].x - m.x) * 0.02;
-        m.y += (centres[ci].y - m.y) * 0.02;
+        m.x += (centres[ci].x - m.x) * 0.008;
+        m.y += (centres[ci].y - m.y) * 0.008;
       }
     }
     for (const m of members) {

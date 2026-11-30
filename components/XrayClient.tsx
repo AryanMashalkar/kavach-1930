@@ -47,6 +47,11 @@ export function XrayClient({ examples }: { examples: Example[] }) {
       setError(L("Paste a web link first.", "पहले वेब लिंक चिपकाएँ।"));
       return;
     }
+    if (/^[a-z][a-z0-9+.-]*:/i.test(url) && !/^https?:\/\//i.test(url)) {
+      setReport(null);
+      setError(L("Only http and https links can be inspected.", "सिर्फ़ http और https लिंक जाँचे जा सकते हैं।"));
+      return;
+    }
     setError("");
     setBusy(true);
     setReport(null);

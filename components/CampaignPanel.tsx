@@ -77,7 +77,8 @@ export function CampaignPanel({ cases, onOpenCase }: { cases: TriagedCase[]; onO
               {graph.nodes.map((n) => {
                 const isCase = n.kind === "case";
                 const r = isCase ? 13 : 9;
-                const label = isCase ? n.label : n.label.length > 22 ? `${n.label.slice(0, 21)}...` : n.label;
+                const max = active === n.campaign ? 32 : 15;
+                const label = isCase ? n.label : n.label.length > max ? `${n.label.slice(0, max - 1)}...` : n.label;
                 return (
                   <g
                     key={n.id}
