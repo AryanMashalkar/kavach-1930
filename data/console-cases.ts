@@ -65,4 +65,27 @@ Admin: Limited seats. Transfer Rs 50,000 as minimum deposit to open your institu
     id: "KC-1011", channel: "WhatsApp", received: "2026-11-29T14:41:00+05:30", customer: "Customer K. Pillai (fictional)", title: "Friend asking about a family function",
     text: `Cousin: Hi! Are you coming for the family function on Sunday? Mom says lunch at 1. Let me know how many people so we can plan.`,
   },
+  {
+    id: "KC-1012", channel: "SMS", received: "2026-11-29T15:10:00+05:30", customer: "Customer H. Reddy (fictional)", title: "Second KYC link SMS, same site as KC-1002",
+    text: `Dear customer, your SBI KYC has expired and your account will be blocked tonight. Update KYC immediately at http://sbi-kyc-update.example.in/verify?ref=7 or pay a verification fee of Rs 1,000 to sbi.kyc.helpdesk@fakebank.`,
+  },
+  {
+    id: "KC-1013", channel: "WhatsApp", received: "2026-11-29T15:48:00+05:30", customer: "Customer G. Fernandes (fictional)", title: "KYC 'officer' on WhatsApp pushes the same link and UPI ID",
+    text: `Officer: Your account will be suspended. Complete KYC at http://sbi-kyc-update.example.in/verify and, if the page fails, send Rs 5,000 to sbi.kyc.helpdesk@fakebank to keep the account active.
+Officer: Call me on +91 00000 77012 if you have doubts. Do not tell anyone.`,
+  },
+  {
+    id: "KC-1014", channel: "Call transcript", received: "2026-11-29T16:20:00+05:30", customer: "Customer B. Kulkarni (fictional)", title: "Refund call: AnyDesk and a refund UPI ID",
+    text: `[00:01] Caller: This is customer care. A refund of Rs 12,000 is pending in your account.
+[00:09] Caller: Install AnyDesk for a screen share. Then send Rs 1 to refund.desk@fakebank to verify and I will credit the refund.`,
+  },
+  {
+    id: "KC-1015", channel: "Call transcript", received: "2026-11-29T16:55:00+05:30", customer: "Customer J. Thomas (fictional)", title: "Another refund call, same AnyDesk and UPI ID",
+    text: `[00:01] Caller: Sir, a refund of Rs 7,500 is pending from your bank. Open your banking app and install AnyDesk so I can help with the screen share.
+[00:12] Caller: Please verify by sending Rs 1 to refund.desk@fakebank. Read me the OTP right now.`,
+  },
+  {
+    id: "KC-1016", channel: "SMS", received: "2026-11-29T17:30:00+05:30", customer: "Customer F. Ali (fictional)", title: "Second electricity disconnection SMS, same officer number as KC-1007",
+    text: `Your electricity connection will be disconnected tonight because the previous month bill was not updated (Rs 1,860 pending). Call the officer on +91 00000 31422 immediately.`,
+  },
 ];

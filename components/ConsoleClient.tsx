@@ -7,6 +7,7 @@ import type { TriageResult } from "@/lib/triage";
 import type { Verdict } from "@/lib/types";
 import { useLang } from "@/lib/i18n";
 import { ApiSandbox } from "./ApiSandbox";
+import { CampaignPanel } from "./CampaignPanel";
 import { TranscriptView } from "./TranscriptView";
 import { XIcon } from "./icons";
 import { useL } from "./useL";
@@ -102,7 +103,7 @@ export function ConsoleClient({ cases }: { cases: TriagedCase[] }) {
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{L("Fraud-team Console", "फ़्रॉड-टीम कंसोल")}</h1>
         <span className="rounded-full bg-warn-soft px-2.5 py-1 text-xs font-extrabold uppercase text-warn">{L("Demo data", "डेमो डेटा")}</span>
       </div>
-      <p className="mt-2 max-w-3xl text-muted">{L("What a bank analyst would see: flagged calls and messages, triaged automatically in demo mode by Kavach's rules pipeline with verified evidence. All eleven cases and customers are fictional.", "बैंक विश्लेषक को ऐसा दिखेगा: फ़्लैग की गई कॉल और संदेश, जिन्हें डेमो मोड में कवच की नियम-आधारित प्रक्रिया ने सत्यापित सबूत के साथ अपने-आप छाँटा। सभी ग्यारह मामले और ग्राहक काल्पनिक हैं।")}</p>
+      <p className="mt-2 max-w-3xl text-muted">{L("What a bank analyst would see: flagged calls and messages, triaged automatically in demo mode by Kavach's rules pipeline with verified evidence. All sixteen cases and customers are fictional.", "बैंक विश्लेषक को ऐसा दिखेगा: फ़्लैग की गई कॉल और संदेश, जिन्हें डेमो मोड में कवच की नियम-आधारित प्रक्रिया ने सत्यापित सबूत के साथ अपने-आप छाँटा। सभी सोलह मामले और ग्राहक काल्पनिक हैं।")}</p>
 
       <section aria-label={L("Queue statistics", "कतार के आँकड़े")} className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-5" data-testid="console-stats">
         {([
@@ -118,6 +119,8 @@ export function ConsoleClient({ cases }: { cases: TriagedCase[] }) {
           </div>
         ))}
       </section>
+
+      <CampaignPanel cases={cases} onOpenCase={openCase} />
 
       <section aria-label={L("Filters", "फ़िल्टर")} className="mt-4 flex flex-wrap items-end gap-3">
         <label className="text-sm font-bold">{L("Verdict", "फ़ैसला")}<br />
