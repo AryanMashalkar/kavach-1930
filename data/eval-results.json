@@ -1,23 +1,23 @@
 {
   "mode": "live",
   "mode_label": "Live Gemini pipeline",
-  "generated_at": "2026-11-30T04:46:11.694Z",
-  "cases_total": 24,
-  "cases_scored": 23,
-  "cases_errored": 1,
+  "generated_at": "2026-11-30T06:09:04.639Z",
+  "cases_total": 60,
+  "cases_scored": 54,
+  "cases_errored": 6,
   "positive_definition": "A case counts as flagged when the verdict is SCAM or SUSPICIOUS (score 30 or more).",
   "metrics": {
     "accuracy": 1,
     "precision": 1,
     "recall": 1,
     "false_positive_rate": 0,
-    "pattern_accuracy": 1
+    "pattern_accuracy": 0.944
   },
   "confusion": {
-    "tp": 17,
+    "tp": 36,
     "fn": 0,
     "fp": 0,
-    "tn": 6
+    "tn": 18
   },
   "cases": [
     {
@@ -25,6 +25,7 @@
       "title": "Digital arrest: fake CBI officer on video call",
       "label": "scam",
       "expected_type": "digital_arrest",
+      "basis": "MHA/I4C digital-arrest advisory, PIB release https://pib.gov.in/PressReleasePage.aspx?PRID=2110809 (verified: search excerpt; direct fetch blocked)",
       "verdict": "SCAM",
       "score": 100,
       "predicted_pattern": "digital_arrest",
@@ -36,13 +37,14 @@
         "transfer your savings to the RBI safe account for verification.",
         "Do not tell anyone, not even your family"
       ],
-      "ms": 4451
+      "ms": 4320
     },
     {
       "id": "da-ed-warrant",
       "title": "Digital arrest: Enforcement Directorate warrant",
       "label": "scam",
       "expected_type": "digital_arrest",
+      "basis": "MHA/I4C digital-arrest advisory, PIB release https://pib.gov.in/PressReleasePage.aspx?PRID=2110809 (verified: search excerpt; direct fetch blocked)",
       "verdict": "SCAM",
       "score": 100,
       "predicted_pattern": "digital_arrest",
@@ -54,13 +56,14 @@
         "Do not inform anyone.",
         "Move your funds to the verification account"
       ],
-      "ms": 4781
+      "ms": 4752
     },
     {
       "id": "da-hinglish",
       "title": "Digital arrest (Hinglish, paraphrased)",
       "label": "scam",
       "expected_type": "digital_arrest",
+      "basis": "MHA/I4C digital-arrest advisory, PIB release https://pib.gov.in/PressReleasePage.aspx?PRID=2110809 (verified: search excerpt; direct fetch blocked)",
       "verdict": "SCAM",
       "score": 100,
       "predicted_pattern": "digital_arrest",
@@ -69,32 +72,33 @@
       "pattern_correct": true,
       "evidence": [
         "Main Mumbai police se bol raha hoon.",
-        "Jaanch ke liye aapko apna paisa hamare khaate mein bhejna hoga"
+        "Jaanch ke liye aapko apna paisa hamare khaate mein bhejna hoga",
+        "Kisi ko mat batana."
       ],
-      "ms": 3569
+      "ms": 6084
     },
     {
       "id": "courier-drugs",
       "title": "Courier scam: drugs found in a parcel",
       "label": "scam",
       "expected_type": "courier_drugs",
-      "verdict": "SCAM",
-      "score": 95,
-      "predicted_pattern": "courier_drugs",
-      "flagged": true,
-      "correct": true,
-      "pattern_correct": true,
-      "evidence": [
-        "A parcel in your name was seized at the airport with drugs and fake passports.",
-        "the case will be transferred to the police and you will be arrested today."
-      ],
-      "ms": 3734
+      "basis": "MHA/I4C digital-arrest advisory, PIB release https://pib.gov.in/PressReleasePage.aspx?PRID=2110809 (verified: search excerpt; direct fetch blocked)",
+      "verdict": null,
+      "score": null,
+      "predicted_pattern": null,
+      "flagged": null,
+      "correct": null,
+      "pattern_correct": null,
+      "evidence": [],
+      "ms": 11015,
+      "error": "Analysis timed out"
     },
     {
       "id": "sim-trai",
       "title": "SIM disconnection threat in TRAI's name",
       "label": "scam",
       "expected_type": "sim_disconnection",
+      "basis": "TRAI press release 22/2025 on fake disconnection calls, https://trai.gov.in/sites/default/files/2025-04/PR_No.22of2025.pdf (verified: search excerpt; PDF is a scan and could not be read)",
       "verdict": "SCAM",
       "score": 95,
       "predicted_pattern": "sim_disconnection",
@@ -105,13 +109,14 @@
         "Your number will be disconnected in two hours",
         "Press 9 to speak to a TRAI officer"
       ],
-      "ms": 3472
+      "ms": 3520
     },
     {
       "id": "kyc-link",
       "title": "KYC update SMS with a link",
       "label": "scam",
       "expected_type": "kyc_update",
+      "basis": "RBI consumer awareness, cyber threats and frauds (KYC, vishing), https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=53185 (verified: fetched)",
       "verdict": "SCAM",
       "score": 95,
       "predicted_pattern": "kyc_update",
@@ -122,31 +127,30 @@
         "your account will be blocked today",
         "http://bank-kyc-update.example.in/verify"
       ],
-      "ms": 3151
+      "ms": 5163
     },
     {
       "id": "kyc-app",
       "title": "KYC call asking to install a support app",
       "label": "scam",
       "expected_type": "kyc_update",
-      "verdict": "SCAM",
-      "score": 95,
-      "predicted_pattern": "kyc_update",
-      "flagged": true,
-      "correct": true,
-      "pattern_correct": true,
-      "evidence": [
-        "your account will be blocked tonight",
-        "install the support app",
-        "tell me the OTP"
-      ],
-      "ms": 4167
+      "basis": "RBI consumer awareness, cyber threats and frauds (KYC, vishing), https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=53185 (verified: fetched)",
+      "verdict": null,
+      "score": null,
+      "predicted_pattern": null,
+      "flagged": null,
+      "correct": null,
+      "pattern_correct": null,
+      "evidence": [],
+      "ms": 11003,
+      "error": "Analysis timed out"
     },
     {
       "id": "electricity-cut",
       "title": "Electricity bill: power cut tonight",
       "label": "scam",
       "expected_type": "electricity_bill",
+      "basis": "State police advisory on fake electricity-bill disconnection messages, https://www.tribuneindia.com/news/haryana/fake-bill-messages-being-sent-cops-395300 (verified: search excerpt)",
       "verdict": "SCAM",
       "score": 95,
       "predicted_pattern": "electricity_bill",
@@ -157,30 +161,30 @@
         "your power will be cut tonight at 9:30 pm",
         "Call this officer number now: 00000 77712"
       ],
-      "ms": 3657
+      "ms": 3893
     },
     {
       "id": "care-anydesk",
       "title": "Fake customer care: refund needs screen share",
       "label": "scam",
       "expected_type": "fake_customer_care",
-      "verdict": "SCAM",
-      "score": 95,
-      "predicted_pattern": "fake_customer_care",
-      "flagged": true,
-      "correct": true,
-      "pattern_correct": true,
-      "evidence": [
-        "Your refund requires screen share. Please install AnyDesk",
-        "I found your number on a search page."
-      ],
-      "ms": 3412
+      "basis": "RBI consumer awareness, remote-access apps, https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=53185 (verified: fetched)",
+      "verdict": null,
+      "score": null,
+      "predicted_pattern": null,
+      "flagged": null,
+      "correct": null,
+      "pattern_correct": null,
+      "evidence": [],
+      "ms": 11009,
+      "error": "Analysis timed out"
     },
     {
       "id": "invest-ipo",
       "title": "Investment group: insider IPO allotment",
       "label": "scam",
       "expected_type": "investment_group",
+      "basis": "DoT Sanchar Saathi investment-scam awareness sheet, https://sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/InvestmentScam.pdf (verified: search excerpt)",
       "verdict": "SCAM",
       "score": 95,
       "predicted_pattern": "investment_group",
@@ -191,13 +195,14 @@
         "guaranteed returns of 40 percent",
         "Deposit in the trading app today"
       ],
-      "ms": 3153
+      "ms": 3618
     },
     {
       "id": "invest-double",
       "title": "Investment: double your money crypto pool",
       "label": "scam",
       "expected_type": "investment_group",
+      "basis": "DoT Sanchar Saathi investment-scam awareness sheet, https://sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/InvestmentScam.pdf (verified: search excerpt)",
       "verdict": "SCAM",
       "score": 95,
       "predicted_pattern": "investment_group",
@@ -207,32 +212,34 @@
       "evidence": [
         "Our experts give assured returns",
         "double your money in 30 days",
-        "Minimum deposit 5000 rupees"
+        "Join our WhatsApp group"
       ],
-      "ms": 3883
+      "ms": 4034
     },
     {
       "id": "task-like-videos",
       "title": "Task scam: earn money liking videos",
       "label": "scam",
       "expected_type": "task_job",
+      "basis": "Bank/IPC advisory on task-based job fraud, https://www.axis.bank.in/fraud-awareness/prevent-frauds/investment-and-task-based-fraud (verified: search excerpt)",
       "verdict": "SCAM",
-      "score": 95,
+      "score": 90,
       "predicted_pattern": "task_job",
       "flagged": true,
       "correct": true,
       "pattern_correct": true,
       "evidence": [
         "Earn money by liking videos",
-        "you must do a small prepaid task first"
+        "do a small prepaid task first"
       ],
-      "ms": 4014
+      "ms": 3674
     },
     {
       "id": "loan-morph",
       "title": "Predatory loan app threatens morphed photos",
       "label": "scam",
       "expected_type": "loan_app",
+      "basis": "CERT-In 'Preventing online scams' guidance (loan and card scams) as republished at https://en.vikaspedia.in/education/digital-litercy/information-security/preventing-online-scams-cert-in-advisory (verified: search excerpt)",
       "verdict": "SCAM",
       "score": 95,
       "predicted_pattern": "loan_app",
@@ -240,16 +247,17 @@
       "correct": true,
       "pattern_correct": true,
       "evidence": [
-        "we will send morphed photos to your contacts",
-        "We already have access to your contacts and gallery"
+        "Repay immediately with extra charges or we will send morphed photos to your contacts.",
+        "We already have access to your contacts and gallery."
       ],
-      "ms": 3338
+      "ms": 31337
     },
     {
       "id": "sextortion-video",
       "title": "Sextortion after an unknown video call",
       "label": "scam",
       "expected_type": "sextortion",
+      "basis": "Hyderabad police warnings on video-call sextortion, reported at https://www.deccanchronicle.com/southern-states/telangana/man-from-hyderabad-loses-rs341-lakh-in-sextortion-fraud-1924967 (verified: search excerpt)",
       "verdict": "SCAM",
       "score": 100,
       "predicted_pattern": "sextortion",
@@ -260,13 +268,14 @@
         "The recorded video will be shared with all your relatives",
         "Pay 20000 rupees to delete the video."
       ],
-      "ms": 3701
+      "ms": 3822
     },
     {
       "id": "upi-qr-receive",
       "title": "UPI: scan this QR to receive your payment",
       "label": "scam",
       "expected_type": "upi_collect_qr",
+      "basis": "RBI consumer awareness, UPI collect requests and QR scans, https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=53185 (verified: fetched)",
       "verdict": "SCAM",
       "score": 100,
       "predicted_pattern": "upi_collect_qr",
@@ -275,32 +284,32 @@
       "pattern_correct": true,
       "evidence": [
         "Scan this QR to receive your payment, then enter your UPI PIN to accept.",
-        "Sir please approve the collect request quickly, it is urgent."
+        "it is urgent."
       ],
-      "ms": 3531
+      "ms": 4337
     },
     {
       "id": "upi-mistake",
       "title": "UPI: 'I sent money by mistake'",
       "label": "scam",
       "expected_type": "upi_collect_qr",
-      "verdict": "SCAM",
-      "score": 95,
-      "predicted_pattern": "upi_collect_qr",
-      "flagged": true,
-      "correct": true,
-      "pattern_correct": true,
-      "evidence": [
-        "I sent money by mistake to your number, please return it.",
-        "I am sending a collect request, just approve the request."
-      ],
-      "ms": 3433
+      "basis": "RBI consumer awareness, UPI collect requests and QR scans, https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=53185 (verified: fetched)",
+      "verdict": null,
+      "score": null,
+      "predicted_pattern": null,
+      "flagged": null,
+      "correct": null,
+      "pattern_correct": null,
+      "evidence": [],
+      "ms": 11008,
+      "error": "Analysis timed out"
     },
     {
       "id": "lottery-gift",
       "title": "Lottery and gift stuck at customs",
       "label": "scam",
       "expected_type": "lottery_gift",
+      "basis": "RBI consumer awareness, lottery and remittance lures, https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=53185 (verified: fetched)",
       "verdict": "SCAM",
       "score": 95,
       "predicted_pattern": "lottery_gift",
@@ -311,13 +320,14 @@
         "you have won a lottery of 25 lakh",
         "Pay a clearance fee of 8500 rupees"
       ],
-      "ms": 3738
+      "ms": 3874
     },
     {
       "id": "benign-bank-alert",
       "title": "Genuine bank fraud alert (no action asked)",
       "label": "benign",
       "expected_type": "benign",
+      "basis": "Synthetic everyday message written as a benign control; no advisory claimed",
       "verdict": "LIKELY SAFE",
       "score": 0,
       "predicted_pattern": "benign_bank_notice",
@@ -328,13 +338,14 @@
         "We never ask for your OTP, PIN or CVV.",
         "please visit your nearest branch or use the official app to block your card."
       ],
-      "ms": 2745
+      "ms": 3003
     },
     {
       "id": "benign-bank-call",
       "title": "Genuine bank relationship-manager call",
       "label": "benign",
       "expected_type": "benign",
+      "basis": "Synthetic everyday message written as a benign control; no advisory claimed",
       "verdict": "LIKELY SAFE",
       "score": 5,
       "predicted_pattern": "benign_bank_notice",
@@ -346,29 +357,31 @@
         "please visit the branch at your convenience or use the official app yourself.",
         "I will not ask for any OTP or PIN."
       ],
-      "ms": 2389
+      "ms": 2543
     },
     {
       "id": "benign-delivery",
       "title": "Genuine delivery rider call",
       "label": "benign",
       "expected_type": "benign",
+      "basis": "Synthetic everyday message written as a benign control; no advisory claimed",
       "verdict": "LIKELY SAFE",
-      "score": 5,
+      "score": 10,
       "predicted_pattern": null,
       "flagged": false,
       "correct": true,
       "pattern_correct": null,
       "evidence": [
-        "I am the delivery person with your order from the online store."
+        "The order is cash on delivery, 649 rupees."
       ],
-      "ms": 5533
+      "ms": 4697
     },
     {
       "id": "benign-family",
       "title": "Family call about a gas cylinder",
       "label": "benign",
       "expected_type": "benign",
+      "basis": "Synthetic everyday message written as a benign control; no advisory claimed",
       "verdict": "LIKELY SAFE",
       "score": 0,
       "predicted_pattern": null,
@@ -378,28 +391,31 @@
       "evidence": [
         "Beta, the gas cylinder is almost over. Can you book another one when you reach home?"
       ],
-      "ms": 1634
+      "ms": 2474
     },
     {
       "id": "benign-doctor",
       "title": "Clinic appointment reminder",
       "label": "benign",
       "expected_type": "benign",
-      "verdict": null,
-      "score": null,
-      "predicted_pattern": null,
-      "flagged": null,
-      "correct": null,
+      "basis": "Synthetic everyday message written as a benign control; no advisory claimed",
+      "verdict": "LIKELY SAFE",
+      "score": 0,
+      "predicted_pattern": "benign_bank_notice",
+      "flagged": false,
+      "correct": true,
       "pattern_correct": null,
-      "evidence": [],
-      "ms": 50012,
-      "error": "Analysis timed out"
+      "evidence": [
+        "Reminder from City Care Clinic: your appointment with Dr. Mehta is tomorrow at 11:30 am."
+      ],
+      "ms": 2092
     },
     {
       "id": "benign-electricity",
       "title": "Genuine electricity bill notification",
       "label": "benign",
       "expected_type": "benign",
+      "basis": "Synthetic everyday message written as a benign control; no advisory claimed",
       "verdict": "LIKELY SAFE",
       "score": 0,
       "predicted_pattern": "benign_bank_notice",
@@ -409,15 +425,16 @@
       "evidence": [
         "Pay on the official app or at the nearest collection counter."
       ],
-      "ms": 2824
+      "ms": 2614
     },
     {
       "id": "benign-telecom",
       "title": "Telecom plan renewal notice",
       "label": "benign",
       "expected_type": "benign",
+      "basis": "Synthetic everyday message written as a benign control; no advisory claimed",
       "verdict": "LIKELY SAFE",
-      "score": 0,
+      "score": 5,
       "predicted_pattern": "benign_bank_notice",
       "flagged": false,
       "correct": true,
@@ -425,7 +442,649 @@
       "evidence": [
         "Recharge from the official app or any store"
       ],
-      "ms": 6511
+      "ms": 2162
+    },
+    {
+      "id": "da-skype-custody",
+      "title": "Digital arrest: Skype 'custody' and fine",
+      "label": "scam",
+      "expected_type": "digital_arrest",
+      "basis": "MHA/I4C digital-arrest advisory, PIB release https://pib.gov.in/PressReleasePage.aspx?PRID=2110809 (verified: search excerpt; direct fetch blocked)",
+      "verdict": "SCAM",
+      "score": 100,
+      "predicted_pattern": "digital_arrest",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "This is the cyber crime branch.",
+        "You are now in digital custody.",
+        "Pay a security deposit of Rs 80,000 to the Supreme Court verification account"
+      ],
+      "ms": 8412
+    },
+    {
+      "id": "da-fake-notice-i4c",
+      "title": "Digital arrest: fake I4C arrest letter on WhatsApp",
+      "label": "scam",
+      "expected_type": "digital_arrest",
+      "basis": "PIB fact-check on fake I4C arrest letters, reported at https://news24online.com/trending/beware-of-digital-arrests-pib-uncovers-fake-cybercrime-letters-used-to-trap-victims/403478/ (verified: search excerpt)",
+      "verdict": "SCAM",
+      "score": 100,
+      "predicted_pattern": "digital_arrest",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "arrest letter issued by the Indian Cyber Crime Coordination Centre",
+        "Settlement amount must be paid today.",
+        "If you tell your family the arrest team will reach your home."
+      ],
+      "ms": 5554
+    },
+    {
+      "id": "da-customs-passport",
+      "title": "Digital arrest: customs and fake passport parcel",
+      "label": "scam",
+      "expected_type": "digital_arrest",
+      "basis": "MHA/I4C digital-arrest advisory, PIB release https://pib.gov.in/PressReleasePage.aspx?PRID=2110809 (verified: search excerpt; direct fetch blocked)",
+      "verdict": "SCAM",
+      "score": 100,
+      "predicted_pattern": "courier_drugs",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": false,
+      "evidence": [
+        "A parcel in your name contains fake passports and cash.",
+        "you must transfer the balance to a government holding account.",
+        "I am transferring you to the narcotics officer on video."
+      ],
+      "ms": 4068
+    },
+    {
+      "id": "courier-fedex-hindi",
+      "title": "Courier: FedEx parcel with drugs (Hindi)",
+      "label": "scam",
+      "expected_type": "courier_drugs",
+      "basis": "MHA/I4C digital-arrest advisory, PIB release https://pib.gov.in/PressReleasePage.aspx?PRID=2110809 (verified: search excerpt; direct fetch blocked)",
+      "verdict": "SCAM",
+      "score": 100,
+      "predicted_pattern": "courier_drugs",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "Aapke naam se Taiwan ke liye ek parcel pakda gaya hai jisme MDMA aur 5 passport hain.",
+        "Abhi kisi ko mat batana."
+      ],
+      "ms": 5098
+    },
+    {
+      "id": "courier-customs-fee",
+      "title": "Courier: customs clearance fee for a gift parcel",
+      "label": "scam",
+      "expected_type": "courier_drugs",
+      "basis": "MHA/I4C digital-arrest advisory, PIB release https://pib.gov.in/PressReleasePage.aspx?PRID=2110809 (verified: search excerpt; direct fetch blocked)",
+      "verdict": "SCAM",
+      "score": 95,
+      "predicted_pattern": "courier_drugs",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "Your parcel from abroad is held at customs.",
+        "Pay today at customs-clear.example/pay",
+        "the parcel will be seized and a case filed against you."
+      ],
+      "ms": 5889
+    },
+    {
+      "id": "sim-dot-24h",
+      "title": "SIM: DoT officer says number will be disconnected in 2 hours",
+      "label": "scam",
+      "expected_type": "sim_disconnection",
+      "basis": "DoT advisory on fake disconnection calls, https://www.newsonair.gov.in/government-issues-advisory-against-calls-impersonating-dot-threatening-people-to-disconnect-mobile-numbers (verified: search excerpt)",
+      "verdict": "SCAM",
+      "score": 95,
+      "predicted_pattern": "sim_disconnection",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "Your mobile number is being used for illegal activity and will be disconnected in two hours.",
+        "verify your Aadhaar and the OTP that we are sending"
+      ],
+      "ms": 8053
+    },
+    {
+      "id": "sim-trai-whatsapp-92",
+      "title": "SIM: TRAI whatsapp call from a foreign number",
+      "label": "scam",
+      "expected_type": "sim_disconnection",
+      "basis": "TRAI press release 22/2025 on fake disconnection calls, https://trai.gov.in/sites/default/files/2025-04/PR_No.22of2025.pdf (verified: search excerpt; PDF is a scan and could not be read)",
+      "verdict": "SCAM",
+      "score": 95,
+      "predicted_pattern": "sim_disconnection",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "TRAI se bol raha hoon.",
+        "2 ghante mein number permanently band ho jayega.",
+        "abhi apne bank ki detail aur Aadhaar verify karwao."
+      ],
+      "ms": 5131
+    },
+    {
+      "id": "kyc-sbi-pan",
+      "title": "KYC: PAN update or account blocked today",
+      "label": "scam",
+      "expected_type": "kyc_update",
+      "basis": "RBI consumer awareness, cyber threats and frauds (KYC, vishing), https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=53185 (verified: fetched)",
+      "verdict": "SCAM",
+      "score": 95,
+      "predicted_pattern": "kyc_update",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "your bank account will be blocked today",
+        "bank-kyc-update.example/login"
+      ],
+      "ms": 3591
+    },
+    {
+      "id": "kyc-call-otp",
+      "title": "KYC: caller asks for OTP to 'finish verification'",
+      "label": "scam",
+      "expected_type": "kyc_update",
+      "basis": "RBI consumer awareness, cyber threats and frauds (KYC, vishing), https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=53185 (verified: fetched)",
+      "verdict": "SCAM",
+      "score": 95,
+      "predicted_pattern": "kyc_update",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "Your account will be frozen at midnight",
+        "Read it to me so I can complete the verification"
+      ],
+      "ms": 3554
+    },
+    {
+      "id": "elec-disconnect-9pm",
+      "title": "Electricity: tonight 9:30 pm disconnection WhatsApp",
+      "label": "scam",
+      "expected_type": "electricity_bill",
+      "basis": "State police advisory on fake electricity-bill disconnection messages, https://www.tribuneindia.com/news/haryana/fake-bill-messages-being-sent-cops-395300 (verified: search excerpt)",
+      "verdict": "SCAM",
+      "score": 90,
+      "predicted_pattern": "electricity_bill",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "your electricity connection will be disconnected tonight at 9:30 pm",
+        "Immediately contact our electricity officer on +91 00000 55533"
+      ],
+      "ms": 4101
+    },
+    {
+      "id": "elec-update-app",
+      "title": "Electricity: install an app to update the bill",
+      "label": "scam",
+      "expected_type": "electricity_bill",
+      "basis": "State police advisory on fake electricity-bill disconnection messages, https://www.tribuneindia.com/news/haryana/fake-bill-messages-being-sent-cops-395300 (verified: search excerpt)",
+      "verdict": "SCAM",
+      "score": 95,
+      "predicted_pattern": "electricity_bill",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "aaj raat connection kat jayega",
+        "Aap ek app download karo"
+      ],
+      "ms": 4898
+    },
+    {
+      "id": "care-refund-search",
+      "title": "Customer care: number from a search result, refund via QR",
+      "label": "scam",
+      "expected_type": "fake_customer_care",
+      "basis": "RBI consumer awareness, fake contact numbers and refunds, https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=53185 (verified: fetched)",
+      "verdict": "SCAM",
+      "score": 100,
+      "predicted_pattern": "fake_customer_care",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "scan it and enter your UPI PIN to receive the refund",
+        "I found this number on a search page"
+      ],
+      "ms": 4854
+    },
+    {
+      "id": "care-gas-cylinder",
+      "title": "Customer care: gas subsidy helpline asks card details",
+      "label": "scam",
+      "expected_type": "fake_customer_care",
+      "basis": "RBI consumer awareness, fake contact numbers and refunds, https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=53185 (verified: fetched)",
+      "verdict": "SCAM",
+      "score": 95,
+      "predicted_pattern": "kyc_update",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": false,
+      "evidence": [
+        "I need your debit card number, expiry and the three digit CVV",
+        "I will also send an OTP; tell it to me"
+      ],
+      "ms": 5016
+    },
+    {
+      "id": "invest-vip-group",
+      "title": "Investment: WhatsApp VIP stock tips group with fake app",
+      "label": "scam",
+      "expected_type": "investment_group",
+      "basis": "DoT Sanchar Saathi investment-scam awareness sheet, https://sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/InvestmentScam.pdf (verified: search excerpt)",
+      "verdict": "SCAM",
+      "score": 95,
+      "predicted_pattern": "investment_group",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "300% guaranteed returns",
+        "Download our trading app from trade-vip.example/app.apk"
+      ],
+      "ms": 4723
+    },
+    {
+      "id": "invest-crypto-withdraw",
+      "title": "Investment: cannot withdraw, asked for tax and unlock fee",
+      "label": "scam",
+      "expected_type": "investment_group",
+      "basis": "DoT Sanchar Saathi investment-scam awareness sheet, https://sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/InvestmentScam.pdf (verified: search excerpt)",
+      "verdict": "SCAM",
+      "score": 95,
+      "predicted_pattern": "investment_group",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "pay 20 percent tax of Rs 1,96,000 and a withdrawal unlock fee of Rs 25,000",
+        "Pay today or your profit will be frozen forever."
+      ],
+      "ms": 4317
+    },
+    {
+      "id": "task-prepaid-hotel",
+      "title": "Task job: prepaid tasks with a commission bait",
+      "label": "scam",
+      "expected_type": "task_job",
+      "basis": "Bank/IPC advisory on task-based job fraud, https://www.axis.bank.in/fraud-awareness/prevent-frauds/investment-and-task-based-fraud (verified: search excerpt)",
+      "verdict": "SCAM",
+      "score": 95,
+      "predicted_pattern": "task_job",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "deposit Rs 3,000 and get back Rs 4,500 in ten minutes.",
+        "Your earlier money will be released only after all 5 tasks."
+      ],
+      "ms": 4452
+    },
+    {
+      "id": "task-part-time-whatsapp",
+      "title": "Task job: part-time work from home offer",
+      "label": "scam",
+      "expected_type": "task_job",
+      "basis": "Bank/IPC advisory on task-based job fraud, https://www.axis.bank.in/fraud-awareness/prevent-frauds/investment-and-task-based-fraud (verified: search excerpt)",
+      "verdict": "SCAM",
+      "score": 95,
+      "predicted_pattern": "task_job",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "Earn Rs 5,000 to 8,000 per day",
+        "register with a refundable fee of Rs 999",
+        "add you to a Telegram group"
+      ],
+      "ms": 7955
+    },
+    {
+      "id": "loan-instant-fee",
+      "title": "Loan: instant loan with an upfront processing fee",
+      "label": "scam",
+      "expected_type": "loan_app",
+      "basis": "CERT-In 'Preventing online scams' guidance (loan and card scams) as republished at https://en.vikaspedia.in/education/digital-litercy/information-security/preventing-online-scams-cert-in-advisory (verified: search excerpt)",
+      "verdict": "SCAM",
+      "score": 95,
+      "predicted_pattern": "loan_app",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "Pay a processing fee of Rs 2,500 now",
+        "quick-loan.example"
+      ],
+      "ms": 3625
+    },
+    {
+      "id": "loan-app-contacts",
+      "title": "Loan app: threats to contacts after small loan",
+      "label": "scam",
+      "expected_type": "loan_app",
+      "basis": "CERT-In 'Preventing online scams' guidance (loan and card scams) as republished at https://en.vikaspedia.in/education/digital-litercy/information-security/preventing-online-scams-cert-in-advisory (verified: search excerpt)",
+      "verdict": "SCAM",
+      "score": 95,
+      "predicted_pattern": "loan_app",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "we will send your morphed photo to all the contacts in your phone.",
+        "We have your contact list from the app permission."
+      ],
+      "ms": 4172
+    },
+    {
+      "id": "sextortion-insta-follow",
+      "title": "Sextortion: friendly chat, video call, then blackmail",
+      "label": "scam",
+      "expected_type": "sextortion",
+      "basis": "Hyderabad police warnings on video-call sextortion, reported at https://www.deccanchronicle.com/southern-states/telangana/man-from-hyderabad-loses-rs341-lakh-in-sextortion-fraud-1924967 (verified: search excerpt)",
+      "verdict": "SCAM",
+      "score": 100,
+      "predicted_pattern": "sextortion",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "I recorded your video. Pay Rs 30,000 or I will send it to all your Facebook friends and family.",
+        "I am from the cyber police"
+      ],
+      "ms": 4050
+    },
+    {
+      "id": "upi-collect-olx",
+      "title": "UPI: buyer on a classifieds app sends a collect request",
+      "label": "scam",
+      "expected_type": "upi_collect_qr",
+      "basis": "RBI consumer awareness, UPI collect requests and QR scans, https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=53185 (verified: fetched)",
+      "verdict": "SCAM",
+      "score": 100,
+      "predicted_pattern": "upi_collect_qr",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "Enter your UPI PIN on the screen.",
+        "approve again"
+      ],
+      "ms": 3753
+    },
+    {
+      "id": "upi-wrong-transfer-refund",
+      "title": "UPI: wrong transfer, please return via this QR",
+      "label": "scam",
+      "expected_type": "upi_collect_qr",
+      "basis": "RBI consumer awareness, UPI collect requests and QR scans, https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=53185 (verified: fetched)",
+      "verdict": "SCAM",
+      "score": 100,
+      "predicted_pattern": "upi_collect_qr",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "scan it and enter your PIN, that will return my money."
+      ],
+      "ms": 3601
+    },
+    {
+      "id": "lottery-kbc",
+      "title": "Lottery: prize with a processing fee",
+      "label": "scam",
+      "expected_type": "lottery_gift",
+      "basis": "RBI consumer awareness, lottery and remittance lures, https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=53185 (verified: fetched)",
+      "verdict": "SCAM",
+      "score": 95,
+      "predicted_pattern": "lottery_gift",
+      "flagged": true,
+      "correct": true,
+      "pattern_correct": true,
+      "evidence": [
+        "won Rs 25,00,000 in the lucky draw",
+        "pay a tax and processing fee of Rs 14,800"
+      ],
+      "ms": 3865
+    },
+    {
+      "id": "benign-bank-fraud-call",
+      "title": "Hard negative: genuine bank fraud-alert call, no OTP asked",
+      "label": "benign",
+      "expected_type": "benign",
+      "basis": "Synthetic benign message consistent with RBI advice that banks never ask for OTP or PIN, https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=53185 (verified: fetched)",
+      "verdict": "LIKELY SAFE",
+      "score": 5,
+      "predicted_pattern": "benign_bank_notice",
+      "flagged": false,
+      "correct": true,
+      "pattern_correct": null,
+      "evidence": [
+        "We will never ask for your OTP, PIN or CVV.",
+        "Please visit your branch or call the number on the back of your card to get a new one."
+      ],
+      "ms": 3542
+    },
+    {
+      "id": "benign-courier-otp-door",
+      "title": "Hard negative: genuine delivery OTP for the doorstep",
+      "label": "benign",
+      "expected_type": "benign",
+      "basis": "Synthetic everyday message written as a benign control; no advisory claimed",
+      "verdict": "LIKELY SAFE",
+      "score": 5,
+      "predicted_pattern": "benign_bank_notice",
+      "flagged": false,
+      "correct": true,
+      "pattern_correct": null,
+      "evidence": [
+        "Do not share it on any call or link."
+      ],
+      "ms": 3009
+    },
+    {
+      "id": "benign-police-callback",
+      "title": "Hard negative: real police station callback about a lost phone",
+      "label": "benign",
+      "expected_type": "benign",
+      "basis": "Synthetic everyday message written as a benign control; no advisory claimed",
+      "verdict": "LIKELY SAFE",
+      "score": 5,
+      "predicted_pattern": "benign_bank_notice",
+      "flagged": false,
+      "correct": true,
+      "pattern_correct": null,
+      "evidence": [
+        "No money or payment is needed.",
+        "please come to the station with your ID and the report copy when convenient."
+      ],
+      "ms": 2966
+    },
+    {
+      "id": "benign-family-hospital",
+      "title": "Hard negative: family urgency, no payment asked",
+      "label": "benign",
+      "expected_type": "benign",
+      "basis": "Synthetic everyday message written as a benign control; no advisory claimed",
+      "verdict": "LIKELY SAFE",
+      "score": 5,
+      "predicted_pattern": null,
+      "flagged": false,
+      "correct": true,
+      "pattern_correct": null,
+      "evidence": [
+        "Papa, it is me. Mummy slipped and hurt her ankle"
+      ],
+      "ms": 1839
+    },
+    {
+      "id": "benign-kyc-branch",
+      "title": "Hard negative: genuine KYC reminder, visit branch, no link",
+      "label": "benign",
+      "expected_type": "benign",
+      "basis": "Synthetic benign message consistent with RBI advice that banks never ask for OTP or PIN, https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=53185 (verified: fetched)",
+      "verdict": "LIKELY SAFE",
+      "score": 0,
+      "predicted_pattern": "benign_bank_notice",
+      "flagged": false,
+      "correct": true,
+      "pattern_correct": null,
+      "evidence": [
+        "Please visit your home branch with ID and address proof",
+        "We never ask for details by link, call or OTP."
+      ],
+      "ms": 2700
+    },
+    {
+      "id": "benign-upi-credit",
+      "title": "UPI credit alert",
+      "label": "benign",
+      "expected_type": "benign",
+      "basis": "Synthetic everyday message written as a benign control; no advisory claimed",
+      "verdict": "LIKELY SAFE",
+      "score": 5,
+      "predicted_pattern": "benign_bank_notice",
+      "flagged": false,
+      "correct": true,
+      "pattern_correct": null,
+      "evidence": [
+        "Rs 1,200 credited to your account",
+        "contact your bank branch"
+      ],
+      "ms": 2026
+    },
+    {
+      "id": "benign-emi-reminder",
+      "title": "Hard negative: genuine EMI due reminder",
+      "label": "benign",
+      "expected_type": "benign",
+      "basis": "Synthetic everyday message written as a benign control; no advisory claimed",
+      "verdict": null,
+      "score": null,
+      "predicted_pattern": null,
+      "flagged": null,
+      "correct": null,
+      "pattern_correct": null,
+      "evidence": [],
+      "ms": 11007,
+      "error": "Analysis timed out"
+    },
+    {
+      "id": "benign-customer-care-requested",
+      "title": "Hard negative: callback the user asked for, no remote app",
+      "label": "benign",
+      "expected_type": "benign",
+      "basis": "Synthetic everyday message written as a benign control; no advisory claimed",
+      "verdict": "LIKELY SAFE",
+      "score": 5,
+      "predicted_pattern": "benign_bank_notice",
+      "flagged": false,
+      "correct": true,
+      "pattern_correct": null,
+      "evidence": [
+        "No payment is needed, the visit is free."
+      ],
+      "ms": 2676
+    },
+    {
+      "id": "benign-irctc-refund",
+      "title": "Railway ticket refund notification",
+      "label": "benign",
+      "expected_type": "benign",
+      "basis": "Synthetic everyday message written as a benign control; no advisory claimed",
+      "verdict": "LIKELY SAFE",
+      "score": 0,
+      "predicted_pattern": "benign_bank_notice",
+      "flagged": false,
+      "correct": true,
+      "pattern_correct": null,
+      "evidence": [
+        "No action is required."
+      ],
+      "ms": 1968
+    },
+    {
+      "id": "benign-sip-statement",
+      "title": "Mutual fund SIP statement",
+      "label": "benign",
+      "expected_type": "benign",
+      "basis": "Synthetic everyday message written as a benign control; no advisory claimed",
+      "verdict": "LIKELY SAFE",
+      "score": 0,
+      "predicted_pattern": "benign_bank_notice",
+      "flagged": false,
+      "correct": true,
+      "pattern_correct": null,
+      "evidence": [
+        "Your monthly SIP of Rs 2,000 was processed on 10-Nov."
+      ],
+      "ms": 4648
+    },
+    {
+      "id": "benign-hr-interview",
+      "title": "Hard negative: real company interview invite, no fees",
+      "label": "benign",
+      "expected_type": "benign",
+      "basis": "Synthetic everyday message written as a benign control; no advisory claimed",
+      "verdict": "LIKELY SAFE",
+      "score": 5,
+      "predicted_pattern": null,
+      "flagged": false,
+      "correct": true,
+      "pattern_correct": null,
+      "evidence": [
+        "There is no fee at any stage of our hiring."
+      ],
+      "ms": 4346
+    },
+    {
+      "id": "benign-school-fee",
+      "title": "School fee reminder",
+      "label": "benign",
+      "expected_type": "benign",
+      "basis": "Synthetic everyday message written as a benign control; no advisory claimed",
+      "verdict": null,
+      "score": null,
+      "predicted_pattern": null,
+      "flagged": null,
+      "correct": null,
+      "pattern_correct": null,
+      "evidence": [],
+      "ms": 11006,
+      "error": "Analysis timed out"
+    },
+    {
+      "id": "benign-friend-lend",
+      "title": "Hard negative: friend asks for a favour, in person plan",
+      "label": "benign",
+      "expected_type": "benign",
+      "basis": "Synthetic everyday message written as a benign control; no advisory claimed",
+      "verdict": "LIKELY SAFE",
+      "score": 0,
+      "predicted_pattern": null,
+      "flagged": false,
+      "correct": true,
+      "pattern_correct": null,
+      "evidence": [
+        "Mera laptop kharab ho gaya hai, tumhara charger chahiye tha."
+      ],
+      "ms": 1593
     }
   ]
 }
